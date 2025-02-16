@@ -48,11 +48,16 @@ Texto
 ## Autoevaluación del protocolo de pruebas
 
 Para garantizar un correcto funcionamiento e identificación de posibles errores en el montaje del circuito, se tuvo en cuenta los siguientes puntos:
-- Prueba de componentes del sistema: Se verificó que componentes como el LCD, Buzzer y Sensor tengan un funcionamiento correcto para así descartar fallas provenientes de alguno de estos.
-- Prueba de detección de lluvia: Una vez montado el circuito, se verificó que el sensor arrojara en la terminal de la IDE, los valores correspondientes a los niveles bajos, medios y altos de lluvia, simulando con cantidad diferentes de agua.
-- Prueba de la alarma: Verificación de que al momento de llegar a un nivel alto de lluvia, se verifique que se arroje el valor en la terminal y la correcta activación de la alarma en este nivel y no en los demás.
-- Prueba de visualización de valores en el LCD: Así como se tienen valores arrojados en la terminal del código programado para el montaje, que al mismo tiempo se muestre correctamente dicha información en la pantalla del LCD
 
+- Prueba de componentes del sistema: Se verificó que componentes como el LCD, Buzzer y Sensor tengan un funcionamiento correcto para así descartar que existan fallas directamente de alguno de estos.
+
+- Prueba de detección de lluvia: Una vez montado el circuito, se verificó que el sensor arrojara en la terminal de la IDE los valores correspondientes a los niveles bajos, medios y altos de lluvia, simulando con cantidades diferentes de agua.
+
+- Prueba de la alarma: Verificación de que, al momento de llegar a un nivel alto de lluvia, se verifique que se arroje el valor en la terminal y la correcta activación de la alarma en dicho nivel, asimismo probando que no se active en el nivel bajo o medio.
+
+- Prueba de visualización de valores en el LCD: Así como se tienen valores arrojados en la terminal del código programado para el montaje, que al mismo tiempo se muestre correctamente dicha información en la pantalla del LCD.
+
+Con estas pruebas principalmente se verificó un correcto de funcionamiento tanto de los componentes en individual como en conjunto para un montaje que cumpla correctamente con su función asimismo se revisaron detalles adicionales como el ruido o mala conexión de cables que causaba fallos en el funcionamiento del sistema. Para la parte lógica de programación se analizaba como se comportaba el circuito y que detalles erróneos surgían para así identificar que líneas causaban dichos errores.  
 
 ## Conclusiones 
 
