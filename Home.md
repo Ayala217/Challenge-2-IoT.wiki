@@ -60,9 +60,11 @@ Para garantizar un correcto funcionamiento e identificación de posibles errores
 Con estas pruebas principalmente se verificó un correcto de funcionamiento tanto de los componentes en individual como en conjunto para un montaje que cumpla correctamente con su función asimismo se revisaron detalles adicionales como el ruido o mala conexión de cables que causaba fallos en el funcionamiento del sistema. Para la parte lógica de programación se analizaba como se comportaba el circuito y que detalles erróneos surgían para así identificar que líneas causaban dichos errores.  
 
 ## Conclusiones 
+El desarrollo del montaje experiencial fue bastante dinámico al momento de su construcción debido a que no se presentaron muchas fallas a lo largo del proceso asimismo la verificación previa de los componentes fue esencial para verificar un buen estado de cada elemento empleado para así evitar fallas técnicas provenientes de estos que puedan afectar a todo el montaje.
 
+La simplicidad del sistema garantizó un montaje sin muchas complejidades, baja cantidad de recursos y una comprensión clara de la estructura del mismo para futuras implementaciones y mantenimientos que puedan servir para dar con un producto lo más optimo y eficiente posible para este contexto en especifico.
 
-### Retos Presentados
+El prototipo funcional demostró operar de forma correcta y con precisión con respecto a la recopilación de información que determine el nivel de lluvia con el fin que este mismo determine cuando activar los actuadores correspondientes que reflejen en que momento existe una subida alta y que funja como un sistema de alertas y visualización de la información de cada situación.
 
 - Falta de cables: Algunos componentes requerían un tipo de cable especifico como lo fueron los jumpers macho-hembra o hembra-hembra, pero no se tenia a la mano para la construcción del montaje dichos cables por lo cual se replanteó el cableado mediante cables macho-macho y aquellos disponibles en el kit dado por el docente.
 - Ruido: Este elemento alteraba la señal que se transmitía a lo largo de los componentes lo cual afecta un correcto funcionamiento del mismo.
@@ -71,7 +73,7 @@ Con estas pruebas principalmente se verificó un correcto de funcionamiento tant
 
 ### Trabajo Futuro
 
-Texto
+Para implementaciones a largo plazo se puede tener la comunicación a largas distancias que permita que el sistema de alertas y visualización de información se conecte a dispositivos alejados de la zona asimismo implementar sensores que puedan recopilar información climática que pueda servir para realizar estimaciones sobre el clima y la elaboración de patrones de riesgo para evitar situaciones que comprometan la integridad de los agentes cercanos a la zona en cuestión.
 
 ## Referencias
 
