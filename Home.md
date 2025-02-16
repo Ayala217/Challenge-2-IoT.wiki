@@ -66,6 +66,7 @@ La simplicidad del sistema garantizó un montaje sin muchas complejidades, baja 
 
 El prototipo funcional demostró operar de forma correcta y con precisión con respecto a la recopilación de información que determine el nivel de lluvia con el fin que este mismo determine cuando activar los actuadores correspondientes que reflejen en que momento existe una subida alta y que funja como un sistema de alertas y visualización de la información de cada situación.
 
+## Retos Presentados
 - Falta de cables: Algunos componentes requerían un tipo de cable especifico como lo fueron los jumpers macho-hembra o hembra-hembra, pero no se tenia a la mano para la construcción del montaje dichos cables por lo cual se replanteó el cableado mediante cables macho-macho y aquellos disponibles en el kit dado por el docente.
 - Ruido: Este elemento alteraba la señal que se transmitía a lo largo de los componentes lo cual afecta un correcto funcionamiento del mismo.
 - Fallo del LCD: El LCD que se tenia por parte del equipo no imprimía correctamente los valores e incluso la pantalla se congelaba hasta tal punto que se mostraban caracteres ilegibles de lo que se suponía debía mostrar, se empleó el LCD provisto por el kit.
