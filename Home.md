@@ -4,7 +4,7 @@
 
 Este proyecto presenta un sistema de detección de altas precipitaciones utilizando un Arduino, un sensor de lluvia, una pantalla LCD 16x2 y un buzzer. El objetivo de realizar la detección de lluvia es el de poder avisar mediante una alarma automática las crecidas de ríos que representen un riesgo para las poblaciones ubicadas en lugares cercanos a cuerpos hidrográficos.
 
-La estructura del sistema funciona de forma que cuando el sensor de lluvia (analógico) detecta la presencia de gotas de agua genera una señal que será procesada por el arduino. Según el umbral configurado y calculado, se traducen los datos del sensor de lluvia en valores de precipitación y así poder activar la alarma al momento de entrar en el rango de riesgo elevado.
+La estructura del sistema funciona de forma que cuando el sensor de lluvia (analógico) detecta la presencia de gotas de agua genera una señal que será procesada por el Arduino. Según el umbral configurado y calculado, se traducen los datos del sensor de lluvia en valores de precipitación y así poder activar la alarma al momento de entrar en el rango de riesgo elevado.
 
 ### Motivación
 
@@ -29,7 +29,7 @@ Para poder empezar a crear el sistema de detección de niveles de lluvia, fue ne
 
 ### Arquitectura Propuesta - ¿Cómo funciona el sensor de lluvia?
 
-Según la empresa Dualtronica, el dispositivo "_permite detectar gotas de lluvia, es como un sensor de lluvia, y seguimiento de humedad y se puede utilizar para una variedad de condiciones climáticas. Convierte en números la señal de referencia de salida output AO. La salida analógica “AO” puede ser conectada al puerto “AD” de un microcontrolador para detectar la intensidad de la humedad y la precipitación_."Con base en lo anterior, es posible establecer niveles de intensidad de lluvia a partir de los valores proporcionados por el sensor. Esto permite identificar diferentes grados de intensidad de lluvia y, en consecuencia, emitir alertas tempranas sobre el riesgo de inundación, facilitando la toma de medidas preventivas.
+Según la empresa Dualtronica, el dispositivo "_permite detectar gotas de lluvia, es como un sensor de lluvia, y seguimiento de humedad y se puede utilizar para una variedad de condiciones climáticas. Convierte en números la señal de referencia de salida output AO. La salida analógica “AO” puede ser conectada al puerto “AD” de un microcontrolador para detectar la intensidad de la humedad y la precipitación. "Con base en lo anterior, es posible establecer niveles de intensidad de lluvia a partir de los valores proporcionados por el sensor. Esto permite identificar diferentes grados de intensidad de lluvia y, en consecuencia, emitir alertas tempranas sobre el riesgo de inundación, facilitando la toma de medidas preventivas.
 
 ![diagrama de bloques drawio](https://github.com/user-attachments/assets/db6c17bb-6529-4b1a-9863-8a8ddefc85cd)
 
@@ -61,11 +61,13 @@ Con estas pruebas principalmente se verificó un correcto de funcionamiento tant
 
 ## Conclusiones 
 
-Texto
 
 ### Retos Presentados
 
-Texto
+- Falta de cables: Algunos componentes requerían un tipo de cable especifico como lo fueron los jumpers macho-hembra o hembra-hembra, pero no se tenia a la mano para la construcción del montaje dichos cables por lo cual se replanteó el cableado mediante cables macho-macho y aquellos disponibles en el kit dado por el docente.
+- Ruido: Este elemento alteraba la señal que se transmitía a lo largo de los componentes lo cual afecta un correcto funcionamiento del mismo.
+- Fallo del LCD: El LCD que se tenia por parte del equipo no imprimía correctamente los valores e incluso la pantalla se congelaba hasta tal punto que se mostraban caracteres ilegibles de lo que se suponía debía mostrar, se empleó el LCD provisto por el kit.
+- Código: Este mismo es la instrucción o cerebro principal que da orden a cada uno de los componentes del montaje, pero este mismo presentaba fallas o inconsistencias de lo que realmente debía realizar por lo que se debió reescribir ciertas líneas del código hasta dar con el funcionamiento optimo.
 
 ### Trabajo Futuro
 
