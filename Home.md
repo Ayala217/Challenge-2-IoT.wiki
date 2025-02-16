@@ -17,8 +17,9 @@ El uso del Arduino Uno junto al sensor de lluvia YL-83 permite una implementaci�
 
 ### Estructura de la documentación
 * Resumen general
-* Desarrollo de la solución 
-* Resultados y análisis
+* Solución Propuesta 
+* Configuración Experimental
+* Autoevaluación del protocolo de pruebas
 * Conclusiones
 
 ## Solución Propuesta
@@ -59,14 +60,14 @@ Para garantizar un correcto funcionamiento e identificación de posibles errores
 
 Con estas pruebas principalmente se verificó un correcto de funcionamiento tanto de los componentes en individual como en conjunto para un montaje que cumpla correctamente con su función asimismo se revisaron detalles adicionales como el ruido o mala conexión de cables que causaba fallos en el funcionamiento del sistema. Para la parte lógica de programación se analizaba como se comportaba el circuito y que detalles erróneos surgían para así identificar que líneas causaban dichos errores.  
 
-### Conclusiones 
+## Conclusiones 
 El desarrollo del montaje experiencial fue bastante dinámico al momento de su construcción debido a que no se presentaron muchas fallas a lo largo del proceso asimismo la verificación previa de los componentes fue esencial para verificar un buen estado de cada elemento empleado para así evitar fallas técnicas provenientes de estos que puedan afectar a todo el montaje.
 
 La simplicidad del sistema garantizó un montaje sin muchas complejidades, baja cantidad de recursos y una comprensión clara de la estructura del mismo para futuras implementaciones y mantenimientos que puedan servir para dar con un producto lo más optimo y eficiente posible para este contexto en especifico.
 
 El prototipo funcional demostró operar de forma correcta y con precisión con respecto a la recopilación de información que determine el nivel de lluvia con el fin que este mismo determine cuando activar los actuadores correspondientes que reflejen en que momento existe una subida alta y que funja como un sistema de alertas y visualización de la información de cada situación.
 
-## Retos Presentados
+### Retos Presentados
 - Falta de cables: Algunos componentes requerían un tipo de cable especifico como lo fueron los jumpers macho-hembra o hembra-hembra, pero no se tenia a la mano para la construcción del montaje dichos cables por lo cual se replanteó el cableado mediante cables macho-macho y aquellos disponibles en el kit dado por el docente.
 - Ruido: Este elemento alteraba la señal que se transmitía a lo largo de los componentes lo cual afecta un correcto funcionamiento del mismo.
 - Fallo del LCD: El LCD que se tenia por parte del equipo no imprimía correctamente los valores e incluso la pantalla se congelaba hasta tal punto que se mostraban caracteres ilegibles de lo que se suponía debía mostrar, se empleó el LCD provisto por el kit.
