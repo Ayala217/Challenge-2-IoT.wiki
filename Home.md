@@ -1,6 +1,6 @@
 # Desarrollo de un prototipo de un dispositivo detector de lluvia
 
-### Resumen General
+## Resumen General
 
 Este proyecto presenta un sistema de detección de altas precipitaciones utilizando un Arduino, un sensor de lluvia, una pantalla LCD 16x2 y un buzzer. El objetivo de realizar la detección de lluvia es el de poder avisar mediante una alarma automática las crecidas de ríos que representen un riesgo para las poblaciones ubicadas en lugares cercanos a cuerpos hidrográficos.
 
@@ -21,7 +21,9 @@ El uso del Arduino Uno junto al sensor de lluvia YL-83 permite una implementaci�
 * Resultados y análisis
 * Conclusiones
 
-## Desarrollo de la solución
+## Solución Propuesta
+
+### Restricciones de Diseño Identificadas
 
 Para poder empezar a crear el sistema de detección de niveles de lluvia, fue necesario analizar la situación presentada y los materiales disponibles en el área de laboratorio, con base en esto, el grupo del desarrollo propuso utilizar el Arduino UNO debido a que se tenía la limitación de no crear una red de comunicación inalámbrica, por lo que se decidió utilizar un dispositivo con el que se estuviera familiarizado hasta el momento. Una vez decidido el sistema embebido sobre el que se iba a trabajar, había que implementar un dispositivo que permitiera detectar la crecida de ríos. Tras analizar las principales causas de las crecidas, se determinó que las altas precipitaciones son un factor clave en la generación de inundaciones. Con base en esto, se optó por utilizar el sensor de lluvia YL-83, ampliamente empleado en sistemas de monitoreo climático. Con el dispositivo Arduino y el sensor de lluvia definidos, hacía falta el sistema automático de alarma y la visualización en tiempo real de los datos sobre la precipitación, por lo que se propuso implementar un buzzer para la alarma, pues este emitiría un pitido en caso de que el sensor detecte un valor de precipitación que represente un riesgo, además, la inclusión de la pantalla LCD 16x2 permitiría visualizar datos específicos sobre la precipitación en tiempo real.
 
@@ -32,6 +34,36 @@ Según la empresa Dualtronica, el dispositivo "_permite detectar gotas de lluvia
 ![diagrama de bloques drawio](https://github.com/user-attachments/assets/db6c17bb-6529-4b1a-9863-8a8ddefc85cd)
 
 #### Fig. 1. Diagrama de bloques del sistema detector de lluvia
+
+(Falta: desarrollo teórico modular: criterios de diseño establecidos, diagrama(s) de UML de la solución y de cada módulo software desarrollado, esquemático de hardware diseñados, estándares de diseño de ingeniería aplicadas.)
+
+## Configuración Experimental
+
+Texto
+
+### Resultados y Análisis
+
+Texto
+
+## Autoevaluación del protocolo de pruebas
+
+Texto
+
+## Conclusiones 
+
+Texto
+
+### Retos Presentados
+
+Texto
+
+### Trabajo Futuro
+
+Texto
+
+## Referencias
+
+Texto
 
 
 
