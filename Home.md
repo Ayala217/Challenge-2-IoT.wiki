@@ -59,7 +59,7 @@ Para garantizar un correcto funcionamiento e identificación de posibles errores
 
 Con estas pruebas principalmente se verificó un correcto de funcionamiento tanto de los componentes en individual como en conjunto para un montaje que cumpla correctamente con su función asimismo se revisaron detalles adicionales como el ruido o mala conexión de cables que causaba fallos en el funcionamiento del sistema. Para la parte lógica de programación se analizaba como se comportaba el circuito y que detalles erróneos surgían para así identificar que líneas causaban dichos errores.  
 
-## Conclusiones 
+### Conclusiones 
 El desarrollo del montaje experiencial fue bastante dinámico al momento de su construcción debido a que no se presentaron muchas fallas a lo largo del proceso asimismo la verificación previa de los componentes fue esencial para verificar un buen estado de cada elemento empleado para así evitar fallas técnicas provenientes de estos que puedan afectar a todo el montaje.
 
 La simplicidad del sistema garantizó un montaje sin muchas complejidades, baja cantidad de recursos y una comprensión clara de la estructura del mismo para futuras implementaciones y mantenimientos que puedan servir para dar con un producto lo más optimo y eficiente posible para este contexto en especifico.
