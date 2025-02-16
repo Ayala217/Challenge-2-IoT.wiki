@@ -4,7 +4,7 @@ Este proyecto presenta un sistema de detección de altas precipitaciones utiliza
 
 La estructura del sistema funciona de forma que cuando el sensor de lluvia (analógico) detecta la presencia de gotas de agua genera una señal que será procesada por el arduino. Según el umbral configurado y calculado, se traducen los datos del sensor de lluvia en valores de precipitación y así poder activar la alarma al momento de entrar en el rango de riesgo elevado.
 
-### Motivación
+### Motivación de PutoAraque 2.0
 
 El desarrollo del prototipo de detección de lluvia ha sido impulsado por la necesidad de poder avisar con anticipación las crecidas de ríos y por ende, una inundación que genere numerosos daños y pérdidas en locaciones donde se puedan dar estas situaciones. El objetivo principal es brindar un sistema sencillo de implementar, en el que sea sencillo tener una visualización sobre los datos de precipitación, acompañado a un sistema de alerta automática cuando el riesgo de inundación sea demasiado alto.
 
