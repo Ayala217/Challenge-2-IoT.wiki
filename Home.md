@@ -1,0 +1,30 @@
+# Desarrollo de un prototipo de un dispositivo detector de lluvia
+
+Este proyecto presenta un sistema de detección de altas precipitaciones utilizando un Arduino, un sensor de lluvia, una pantalla LCD 16x2 y un buzzer. El objetivo de realizar la detección de altas precipitaciones es el de poder avisar mediante una alarma automática las crecidas de ríos que representen un riesgo para las poblaciones ubicadas en lugares cercanos a cuerpos hidrográficos.
+
+La estructura del sistema funciona de forma que cuando el sensor de lluvia (analógico) detecta la presencia de gotas de agua genera una señal que será procesada por el arduino. Según el umbral configurado y calculado, se traducen los datos del sensor de lluvia en valores de precipitación y así poder activar la alarma al momento de entrar en el rango de riesgo elevado.
+
+### Motivación
+
+El desarrollo del prototipo de detección de altas precipitaciones ha sido impulsado por la necesidad de poder avisar con anticipación las crecidas de ríos y por tanto, una inundación que genere numerosos daños y pérdidas en locaciones donde se puedan dar estas situaciones. El objetivo principal es brindar un sistema sencillo de implementar, en el que sea sencillo tener una visualización sobre los datos de precipitación, acompañado a un sistema de alerta automática cuando el riesgo de inundación sea demasiado alto.
+
+### Estructura de la documentación
+* Resumen general
+* Desarrollo de la solución 
+* Resultados y análisis
+* Conclusiones
+
+## Desarrollo de la solución
+
+Para poder empezar a crear el sistema de detección de precipitación, fue necesario analizar la situación presentada y los materiales disponibles en el área de laboratorio, con base en esto, el grupo del desarrollo propuso utilizar el Arduino UNO debido a que se tenía la limitación de no crear una red de comunicación inalámbrica, por lo que se decidió utilizar un dispositivo con el que se estuviera familiarizado hasta el momento. Una vez decidido el sistema embebido sobre el que se iba a trabajar, había que implementar un dispositivo que permitiera detectar la crecida de ríos. Tras analizar las principales causas de las crecidas, se determinó que las altas precipitaciones son un factor clave en la generación de inundaciones. Con base en esto, se optó por utilizar el sensor de lluvia YL-83, ampliamente empleado en sistemas de monitoreo climático. Con el dispositivo Arduino y el sensor de lluvia definidos, hacía falta el sistema automático de alarma y la visualización en tiempo real de los datos sobre la precipitación, por lo que se propuso implementar un buzzer para la alarma, pues este emitiría un pitido en caso de que el sensor detecte un valor de precipitación que represente un riesgo, además, la inclusión de la pantalla LCD 16x2 permitiría visualizar datos específicos sobre la precipitación en tiempo real.
+
+### ¿Cómo funciona el sensor de lluvia?
+
+Según la empresa Dualtronica, el dispositivo "_permite detectar gotas de lluvia, es como un sensor de lluvia, y seguimiento de humedad y se puede utilizar para una variedad de condiciones climáticas. Convierte en números la señal de referencia de salida output AO. La salida analógica “AO” puede ser conectada al puerto “AD” de un microcontrolador para detectar la intensidad de la humedad y la precipitación_."Con base en lo anterior, es posible establecer niveles de intensidad de lluvia a partir de los valores proporcionados por el sensor. Esto permite identificar diferentes grados de intensidad de lluvia y, en consecuencia, emitir alertas tempranas sobre el riesgo de inundación, facilitando la toma de medidas preventivas.
+
+![diagrama de bloques drawio](https://github.com/user-attachments/assets/db6c17bb-6529-4b1a-9863-8a8ddefc85cd)
+
+#### Fig. 1. Diagrama de bloques del sistema detector de lluvia
+
+
+
