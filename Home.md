@@ -27,7 +27,7 @@ El uso del Arduino Uno junto al sensor de lluvia YL-83 permite una implementaci�
 
 Para poder empezar a crear el sistema de detección de niveles de lluvia, fue necesario analizar la situación presentada y los materiales disponibles en el área de laboratorio, con base en esto, el grupo del desarrollo propuso utilizar el Arduino UNO debido a que se tenía la limitación de no crear una red de comunicación inalámbrica, por lo que se decidió utilizar un dispositivo con el que se estuviera familiarizado hasta el momento. Una vez decidido el sistema embebido sobre el que se iba a trabajar, había que implementar un dispositivo que permitiera detectar la crecida de ríos. Tras analizar las principales causas de las crecidas, se determinó que las altas precipitaciones son un factor clave en la generación de inundaciones. Con base en esto, se optó por utilizar el sensor de lluvia YL-83, ampliamente empleado en sistemas de monitoreo climático. Con el dispositivo Arduino y el sensor de lluvia definidos, hacía falta el sistema automático de alarma y la visualización en tiempo real de los datos sobre la precipitación, por lo que se propuso implementar un buzzer para la alarma, pues este emitiría un pitido en caso de que el sensor detecte un valor de precipitación que represente un riesgo, además, la inclusión de la pantalla LCD 16x2 permitiría visualizar datos específicos sobre la precipitación en tiempo real.
 
-### ¿Cómo funciona el sensor de lluvia?
+### Arquitectura Propuesta - ¿Cómo funciona el sensor de lluvia?
 
 Según la empresa Dualtronica, el dispositivo "_permite detectar gotas de lluvia, es como un sensor de lluvia, y seguimiento de humedad y se puede utilizar para una variedad de condiciones climáticas. Convierte en números la señal de referencia de salida output AO. La salida analógica “AO” puede ser conectada al puerto “AD” de un microcontrolador para detectar la intensidad de la humedad y la precipitación_."Con base en lo anterior, es posible establecer niveles de intensidad de lluvia a partir de los valores proporcionados por el sensor. Esto permite identificar diferentes grados de intensidad de lluvia y, en consecuencia, emitir alertas tempranas sobre el riesgo de inundación, facilitando la toma de medidas preventivas.
 
@@ -47,7 +47,12 @@ Texto
 
 ## Autoevaluación del protocolo de pruebas
 
-Texto
+Para garantizar un correcto funcionamiento e identificación de posibles errores en el montaje del circuito, se tuvo en cuenta los siguientes puntos:
+- Prueba de componentes del sistema: Se verificó que componentes como el LCD, Buzzer y Sensor tengan un funcionamiento correcto para así descartar fallas provenientes de alguno de estos.
+- Prueba de detección de lluvia: Una vez montado el circuito, se verificó que el sensor arrojara en la terminal de la IDE, los valores correspondientes a los niveles bajos, medios y altos de lluvia, simulando con cantidad diferentes de agua.
+- Prueba de la alarma: Verificación de que al momento de llegar a un nivel alto de lluvia, se verifique que se arroje el valor en la terminal y la correcta activación de la alarma en este nivel y no en los demás.
+- Prueba de visualización de valores en el LCD: Así como se tienen valores arrojados en la terminal del código programado para el montaje, que al mismo tiempo se muestre correctamente dicha información en la pantalla del LCD
+
 
 ## Conclusiones 
 
