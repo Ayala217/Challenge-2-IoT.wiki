@@ -6,7 +6,7 @@ La estructura del sistema funciona de forma que cuando el sensor de lluvia (anal
 
 ### Motivación
 
-El desarrollo del prototipo de detección de altas precipitaciones ha sido impulsado por la necesidad de poder avisar con anticipación las crecidas de ríos y por tanto, una inundación que genere numerosos daños y pérdidas en locaciones donde se puedan dar estas situaciones. El objetivo principal es brindar un sistema sencillo de implementar, en el que sea sencillo tener una visualización sobre los datos de precipitación, acompañado a un sistema de alerta automática cuando el riesgo de inundación sea demasiado alto.
+El desarrollo del prototipo de detección de altas precipitaciones ha sido impulsado por la necesidad de poder avisar con anticipación las crecidas de ríos y por ende, una inundación que genere numerosos daños y pérdidas en locaciones donde se puedan dar estas situaciones. El objetivo principal es brindar un sistema sencillo de implementar, en el que sea sencillo tener una visualización sobre los datos de precipitación, acompañado a un sistema de alerta automática cuando el riesgo de inundación sea demasiado alto.
 
 ### Estructura de la documentación
 * Resumen general
