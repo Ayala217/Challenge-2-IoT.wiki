@@ -40,11 +40,48 @@ Según la empresa Dualtronica, el dispositivo "_permite detectar gotas de lluvia
 
 ## Configuración Experimental
 
-Texto
+Para evaluar el funcionamiento del prototipo de detección de lluvia, se realizaron pruebas en un entorno de laboratorio. En este apartado se detallan los componentes utilizados, el montaje del sistema y el procedimiento experimental.
+
+### Descripción del Prototipo
+El sistema experimental estuvo compuesto por los siguientes elementos:
+
+- Microcontrolador: Arduino UNO, encargado de procesar la señal del sensor y controlar los dispositivos de salida.
+- Sensor de lluvia YL-83: Detecta la presencia de gotas de agua sobre su superficie.
+- Módulo de alarma: Buzzer que emite un sonido cuando el sensor detecta un nivel de lluvia que supera el umbral establecido.
+- Pantalla LCD 16x2: Muestra en tiempo real los valores obtenidos por el sensor.
+- Protoboard y cables de conexión: Facilitó la interconexión de los componentes sin necesidad de soldadura.
+- Fuente de alimentación: El Arduino se alimentó directamente desde un ordenador mediante un cable USB.
+
+### Montaje del Sistema
+El montaje del sistema se realizó sobre una mesa de trabajo en el laboratorio, siguiendo estos pasos:
+
+- Se conectó el sensor YL-83 a la protoboard, estableciendo las conexiones con el módulo de comparador de voltaje incluido en el sensor.
+- Se enlazó el sensor con el Arduino UNO mediante cables de conexión.
+- Se incorporó la pantalla LCD 16x2 y se configuró para visualizar los valores registrados por el sensor.
+- Se añadió el buzzer y se programó para activarse cuando la lectura del sensor superara un umbral determinado.
+- Se estableció la comunicación con el ordenador a través del cable USB, permitiendo la alimentación del sistema.
+
+### Procedimiento Experimental
+Dado que las pruebas se realizaron en laboratorio, se simuló la caída de lluvia aplicando gotas de agua sobre el sensor. El procedimiento seguido fue el siguiente:
+
+- Se encendió el sistema y se verificó la correcta visualización de los valores en la pantalla LCD y en el monitor serie del ordenador.
+- Se aplicaron pequeñas cantidades de agua sobre el sensor, observando la variación de los valores de salida.
+- Se ajustó el umbral de activación del buzzer para detectar diferentes niveles de humedad.
+- Se observó también el tiempo de respuesta entre la detección de las gotas y la activación de la alarma.
+- Se realizaron varias repeticiones del experimento para comprobar la estabilidad del sistema y la consistencia de las lecturas.
 
 ### Resultados y Análisis
 
-Texto
+Tras la realización de las pruebas en laboratorio, el prototipo demostró ser funcional y adecuado para la detección de niveles de lluvia. A través del sensor YL-83, se lograron identificar tres niveles de agua: bajo, medio y alto, lo que permitió una clasificación efectiva de la intensidad de la precipitación simulada.
+
+Los principales resultados obtenidos fueron los siguientes:
+
+- Precisión en la detección: El sensor respondió correctamente a la aplicación de gotas de agua, mostrando variaciones en la lectura en función de la cantidad de líquido acumulado en su superficie.
+- Respuesta del activador: La activación del buzzer se produjo casi de manera instantánea cuando el sensor alcanzó el umbral de "nivel alto".
+- Visualización en tiempo real: La pantalla LCD mostró los valores registrados de manera clara y en concordancia con los datos visualizados en el monitor serie del ordenador.
+- Estabilidad del sistema: Las mediciones fueron consistentes a lo largo de las diferentes pruebas, sin presentar fluctuaciones erráticas o falsas detecciones.
+
+En términos generales, el sistema cumplió con el propósito de detectar lluvia y clasificarla en distintos niveles. Estos resultados indican que el prototipo tiene potencial para ser utilizado en aplicaciones de monitoreo de lluvias y prevención de inundaciones, con posibles mejoras en la calibración del sensor y la integración con otros sistemas de alerta.
 
 ## Autoevaluación del protocolo de pruebas
 
