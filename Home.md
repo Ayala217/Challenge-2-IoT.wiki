@@ -67,7 +67,6 @@ Dado que las pruebas se realizaron en laboratorio, se simuló la caída de lluvi
 - Se encendió el sistema y se verificó la correcta visualización de los valores en la pantalla LCD y en el monitor serie del ordenador.
 - Se aplicaron pequeñas cantidades de agua sobre el sensor, observando la variación de los valores de salida.
 - Se ajustó el umbral de activación del buzzer para detectar diferentes niveles de humedad.
-- Se observó también el tiempo de respuesta entre la detección de las gotas y la activación de la alarma.
 - Se realizaron varias repeticiones del experimento para comprobar la estabilidad del sistema y la consistencia de las lecturas.
 
 ### Resultados y Análisis
