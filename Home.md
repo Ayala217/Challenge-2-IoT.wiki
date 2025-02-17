@@ -32,11 +32,41 @@ Para poder empezar a crear el sistema de detección de niveles de lluvia, fue ne
 
 Según la empresa Dualtronica, el dispositivo "_permite detectar gotas de lluvia, es como un sensor de lluvia, y seguimiento de humedad y se puede utilizar para una variedad de condiciones climáticas. Convierte en números la señal de referencia de salida output AO. La salida analógica “AO” puede ser conectada al puerto “AD” de un microcontrolador para detectar la intensidad de la humedad y la precipitación. "Con base en lo anterior, es posible establecer niveles de intensidad de lluvia a partir de los valores proporcionados por el sensor. Esto permite identificar diferentes grados de intensidad de lluvia y, en consecuencia, emitir alertas tempranas sobre el riesgo de inundación, facilitando la toma de medidas preventivas.
 
+### Arquitectura propuesta:
+
 ![diagrama de bloques drawio](https://github.com/user-attachments/assets/db6c17bb-6529-4b1a-9863-8a8ddefc85cd)
 
 #### Fig. 1. Diagrama de bloques del sistema detector de lluvia
 
-(Falta: desarrollo teórico modular: criterios de diseño establecidos, diagrama(s) de UML de la solución y de cada módulo software desarrollado, esquemático de hardware diseñados, estándares de diseño de ingeniería aplicadas.)
+### Criterios de diseño establecidos
+
+La selección de componenentes y la estructuración del sistema fueron realizados bajo los siguientes parámetros:
+
+* **Familiaridad con los componentes**: Teniendo en cuenta que el grupo del proyecto poseía experiencia con el Arduino y la pantalla LCD, se optó por escoger dichos dispositivos debido a la facilidad a la hora de utilizarlos por cualquiera de los integrantes.
+
+* **Interfaz de usuario intuitiva**:  La elección de la pantalla LCD 16x2 y el buzzer fue una estrategia óptima para brindar un sistema de alerta de crecida de ríos sencillo de entender, pues la pantalla muestra con precisión los datos de intensidad de lluvia y el buzzer se activa de forma automática en caso de riesgo extremo.
+
+* **Implementación sencilla**: Para el desarrollo y montaje del sistema se tuvo en cuenta la facilidad de implementación, asegurando que el sistema fuera accesible y de rápida integración, para lograr esto, se evitó utilizar componentes de gran complejidad y se priorizó el uso de dispositivos ampliamente conocidos y utilizados.
+
+![fty drawio](https://github.com/user-attachments/assets/702d4ea3-5de1-46a8-9251-6c7333eb7990)
+
+#### _Fig. 2. Diagrama UML del sistema_
+
+![image](https://github.com/user-attachments/assets/22612962-c7a7-48c1-8141-70abeac4cb88)
+
+#### _Fig. 3. Diagrama UML del código aplicado en el Arduino_
+
+### Esquemático del hardware diseñado
+
+![image](https://github.com/user-attachments/assets/e742ef33-820c-4c8e-ba2d-3f36790ee71b)
+
+#### _Fig. 4. Esquema del hardware realizado en Tinkercad_
+
+Cabe recalcar que en el esquema no se observa el sensor de lluvia YL-83 debido a que el editor Tinkercad no posee el dispositivo, de igual forma, se conecta el Pin A0 como referencia del pin al que se va a conectar el sensor para la transmisión de datos.
+
+### Estándares de ingeniería en el desarrollo
+
+1. **Protocolo de comunicación I2C:**
 
 ## Configuración Experimental
 
