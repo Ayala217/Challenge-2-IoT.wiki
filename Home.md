@@ -30,7 +30,7 @@ Para poder empezar a crear el sistema de detección de niveles de lluvia, fue ne
 
 ### Arquitectura Propuesta - ¿Cómo funciona el sensor de lluvia?
 
-Según la empresa Dualtronica, el dispositivo "_permite detectar gotas de lluvia, es como un sensor de lluvia, y seguimiento de humedad y se puede utilizar para una variedad de condiciones climáticas. Convierte en números la señal de referencia de salida output AO. La salida analógica “AO” puede ser conectada al puerto “AD” de un microcontrolador para detectar la intensidad de la humedad y la precipitación. "Con base en lo anterior, es posible establecer niveles de intensidad de lluvia a partir de los valores proporcionados por el sensor. Esto permite identificar diferentes grados de intensidad de lluvia y, en consecuencia, emitir alertas tempranas sobre el riesgo de inundación, facilitando la toma de medidas preventivas.
+Según la empresa Dualtronica, el dispositivo "_permite detectar gotas de lluvia, es como un sensor de lluvia, y seguimiento de humedad y se puede utilizar para una variedad de condiciones climáticas. Convierte en números la señal de referencia de salida output AO. La salida analógica “AO” puede ser conectada al puerto “AD” de un microcontrolador para detectar la intensidad de la humedad y la precipitación. "[1] Con base en lo anterior, es posible establecer niveles de intensidad de lluvia a partir de los valores proporcionados por el sensor. Esto permite identificar diferentes grados de intensidad de lluvia y, en consecuencia, emitir alertas tempranas sobre el riesgo de inundación, facilitando la toma de medidas preventivas.
 
 ### Arquitectura propuesta:
 
@@ -66,7 +66,8 @@ Cabe recalcar que en el esquema no se observa el sensor de lluvia YL-83 debido a
 
 ### Estándares de ingeniería en el desarrollo
 
-1. **Protocolo de comunicación I2C:**
+1. **Protocolo de comunicación I2C:** El protocolo I2C, "[...]_conocido como Inter-Integrated Circuit, es un protocolo que permite la comunicación entre múltiples dispositivos mediante solo dos hilos: uno para los datos (SDA) y otro para el reloj (SCL). Es ampliamente utilizado en sistemas embebidos por su simplicidad y eficacia para conectar componentes como sensores, memorias y otros periféricos._"[2].  Se ha utilizado en el Arduino para permitir la comunicación con la pantalla LCD 16x2 a través de la libreria _LiquidCrystal_I2C_ para configurar la dirección de comunicación de la pantalla, que en este caso se utilizó la dirección 0x27.
+2. **Estándar de Usabilidad y Ergonomía en Interfaces Humanas ISO 9241:** El diseño del sistema cumple con el estándar ISO 9241 gracias a la facilidad de lectura de datos en la pantalla LCD 16x2, para la cual se consideró configurar el nivel de contraste, brillo...etc. 
 
 ## Configuración Experimental
 
@@ -145,7 +146,11 @@ Para implementaciones a largo plazo se puede tener la comunicación a largas dis
 
 ## Referencias
 
-Texto
+[1] Dualtronica. Sensor de lluvia YL-83. Disponible en : https://dualtronica.com/sensores/107-sensor-de-lluvia.html?srsltid=AfmBOor2iZzRlKRdJLE9DSA9sLlAPVfNJaVny35pRBVcNoJ4CgMIr1xa
+
+[2] Control Automático Educación. Comunicación I2C en Microcontroladores PIC: Guía Completa con Ejemplos. Disponible en: https://controlautomaticoeducacion.com/sistemas-embebidos/microcontroladores-pic/comunicacion-i2c/
+
+
 
 
 
