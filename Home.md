@@ -52,7 +52,8 @@ La selección de componenentes y la estructuración del sistema fueron realizado
 
 #### _Fig. 2. Diagrama UML del sistema_
 
-![image](https://github.com/user-attachments/assets/22612962-c7a7-48c1-8141-70abeac4cb88)
+![image](https://github.com/user-attachments/assets/86075f69-4e20-47cd-a96e-24a0278f55fc)
+
 
 #### _Fig. 3. Diagrama UML del código aplicado en el Arduino_
 
