@@ -102,7 +102,7 @@ Dado que las pruebas se realizaron en laboratorio, se simuló la caída de lluvi
 
 ### Resultados y Análisis
 
-Tras la realización de las pruebas en laboratorio, el prototipo demostró ser funcional y adecuado para la detección de niveles de lluvia. A través del sensor YL-83, se lograron identificar tres niveles de agua: bajo (no hay lluvia), medio (llueve) y alto (aguacero/emergencia), lo que permitió una clasificación efectiva de la intensidad de la precipitación simulada.
+Tras la realización de las pruebas en laboratorio, el prototipo demostró ser funcional y adecuado para la detección de niveles de lluvia. A través del sensor YL-83, se lograron identificar tres niveles de agua: bajo (no hay lluvia), medio (llueve), alto (aguacero) y crítico (emergencia!), lo que permitió una clasificación efectiva de la intensidad de la precipitación simulada.
 
 Los principales resultados obtenidos fueron los siguientes:
 
@@ -119,7 +119,7 @@ Para garantizar un correcto funcionamiento e identificación de posibles errores
 
 - Prueba de componentes del sistema: Se verificó que componentes como el LCD, Buzzer y Sensor tengan un funcionamiento correcto para así descartar que existan fallas directamente de alguno de estos.
 
-- Prueba de detección de lluvia: Una vez montado el circuito, se verificó que el sensor arrojara en la terminal de la IDE los valores correspondientes a los niveles bajo (no hay lluvia), medio (llueve) y alto (aguacero/emergencia) de lluvia, simulando con cantidades diferentes de agua.
+- Prueba de detección de lluvia: Una vez montado el circuito, se verificó que el sensor arrojara en la terminal de la IDE los valores correspondientes a los niveles bajo (no hay lluvia), medio (llueve), alto (aguacero) y crítico (emergencia!) de lluvia, simulando con cantidades diferentes de agua.
 
 - Prueba de la alarma: Verificación de que, al momento de llegar a un nivel alto de lluvia, se verifique que se arroje el valor en la terminal y la correcta activación de la alarma en dicho nivel, asimismo probando que no se active en el nivel bajo o medio.
 
