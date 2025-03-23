@@ -25,21 +25,21 @@ El uso del Arduino Uno junto al sensor de lluvia YL-83 permite una implementaci�
 
 ## Solución Propuesta (Viejo)
 
-### Restricciones de Diseño Identificadas
+### Restricciones de Diseño Identificadas (Viejo)
 
 Para poder empezar a crear el sistema de detección de niveles de lluvia, fue necesario analizar la situación presentada y los materiales disponibles en el área de laboratorio, con base en esto, el grupo del desarrollo propuso utilizar el Arduino UNO debido a que se tenía la limitación de no crear una red de comunicación inalámbrica, por lo que se decidió utilizar un dispositivo con el que se estuviera familiarizado hasta el momento. Una vez decidido el sistema embebido sobre el que se iba a trabajar, había que implementar un dispositivo que permitiera detectar la crecida de ríos. Tras analizar las principales causas de las crecidas, se determinó que las altas precipitaciones son un factor clave en la generación de inundaciones. Con base en esto, se optó por utilizar el sensor de lluvia YL-83, ampliamente empleado en sistemas de monitoreo climático. Con el dispositivo Arduino y el sensor de lluvia definidos, hacía falta el sistema automático de alarma y la visualización en tiempo real de los datos sobre la precipitación, por lo que se propuso implementar un buzzer para la alarma, pues este emitiría un pitido en caso de que el sensor detecte un valor de precipitación que represente un riesgo, además, la inclusión de la pantalla LCD 16x2 permitiría visualizar datos específicos sobre la precipitación en tiempo real.
 
-### Arquitectura Propuesta - ¿Cómo funciona el sensor de lluvia?
+### Arquitectura Propuesta - ¿Cómo funciona el sensor de lluvia? (Viejo)
 
 Según la empresa Dualtronica, el dispositivo "_permite detectar gotas de lluvia, es como un sensor de lluvia, y seguimiento de humedad y se puede utilizar para una variedad de condiciones climáticas. Convierte en números la señal de referencia de salida output AO. La salida analógica “AO” puede ser conectada al puerto “AD” de un microcontrolador para detectar la intensidad de la humedad y la precipitación. "[1] Con base en lo anterior, es posible establecer niveles de intensidad de lluvia a partir de los valores proporcionados por el sensor. Esto permite identificar diferentes grados de intensidad de lluvia y, en consecuencia, emitir alertas tempranas sobre el riesgo de inundación, facilitando la toma de medidas preventivas.
 
-### Arquitectura propuesta:
+### Arquitectura propuesta: (Viejo)
 
 ![diagrama de bloques drawio](https://github.com/user-attachments/assets/db6c17bb-6529-4b1a-9863-8a8ddefc85cd)
 
 #### Fig. 1. Diagrama de bloques del sistema detector de lluvia
 
-### Criterios de diseño establecidos
+### Criterios de diseño establecidos (Viejo)
 
 La selección de componenentes y la estructuración del sistema fueron realizados bajo los siguientes parámetros:
 
@@ -51,14 +51,14 @@ La selección de componenentes y la estructuración del sistema fueron realizado
 
 ![fty drawio](https://github.com/user-attachments/assets/702d4ea3-5de1-46a8-9251-6c7333eb7990)
 
-#### _Fig. 2. Diagrama UML del sistema_
+#### _Fig. 2. Diagrama UML del sistema_ 
 
 ![image](https://github.com/user-attachments/assets/86075f69-4e20-47cd-a96e-24a0278f55fc)
 
 
 #### _Fig. 3. Diagrama UML del código aplicado en el Arduino_
 
-### Esquemático del hardware diseñado
+### Esquemático del hardware diseñado (Viejo)
 
 ![image](https://github.com/user-attachments/assets/e742ef33-820c-4c8e-ba2d-3f36790ee71b)
 
@@ -66,7 +66,7 @@ La selección de componenentes y la estructuración del sistema fueron realizado
 
 Cabe recalcar que en el esquema no se observa el sensor de lluvia YL-83 debido a que el editor Tinkercad no posee el dispositivo, de igual forma, se conecta el Pin A0 como referencia del pin al que se va a conectar el sensor para la transmisión de datos.
 
-### Estándares de ingeniería en el desarrollo
+### Estándares de ingeniería en el desarrollo (Viejo)
 
 1. **Protocolo de comunicación I2C:** El protocolo I2C, "[...]_conocido como Inter-Integrated Circuit, es un protocolo que permite la comunicación entre múltiples dispositivos mediante solo dos hilos: uno para los datos (SDA) y otro para el reloj (SCL). Es ampliamente utilizado en sistemas embebidos por su simplicidad y eficacia para conectar componentes como sensores, memorias y otros periféricos._"[2].  Se ha utilizado en el Arduino para permitir la comunicación con la pantalla LCD 16x2 a través de la libreria _LiquidCrystal_I2C_ para configurar la dirección de comunicación de la pantalla, que en este caso se utilizó la dirección 0x27.
 2. **Estándar de Usabilidad y Ergonomía en Interfaces Humanas ISO 9241:** El diseño del sistema cumple con el estándar ISO 9241 gracias a la facilidad de lectura de datos en la pantalla LCD 16x2, para la cual se consideró configurar el nivel de contraste, brillo...etc. 
@@ -75,7 +75,7 @@ Cabe recalcar que en el esquema no se observa el sensor de lluvia YL-83 debido a
 
 Para evaluar el funcionamiento del prototipo de detección de lluvia, se realizaron pruebas en un entorno de laboratorio. En este apartado se detallan los componentes utilizados, el montaje del sistema y el procedimiento experimental.
 
-### Descripción del Prototipo
+### Descripción del Prototipo (Viejo)
 El sistema experimental estuvo compuesto por los siguientes elementos:
 
 - Microcontrolador: Arduino UNO, encargado de procesar la señal del sensor y controlar los dispositivos de salida.
@@ -85,7 +85,7 @@ El sistema experimental estuvo compuesto por los siguientes elementos:
 - Protoboard y cables de conexión: Facilitó la interconexión de los componentes sin necesidad de soldadura.
 - Fuente de alimentación: El Arduino se alimentó directamente desde un ordenador mediante un cable USB.
 
-### Montaje del Sistema
+### Montaje del Sistema (Viejo)
 El montaje del sistema se realizó sobre una mesa de trabajo en el laboratorio, siguiendo estos pasos:
 
 - Se conectó el sensor YL-83 a la protoboard, estableciendo las conexiones con el módulo de comparador de voltaje incluido en el sensor.
@@ -94,7 +94,7 @@ El montaje del sistema se realizó sobre una mesa de trabajo en el laboratorio, 
 - Se añadió el buzzer y se programó para activarse cuando la lectura del sensor superara un umbral determinado.
 - Se estableció la comunicación con el ordenador a través del cable USB, permitiendo la alimentación del sistema.
 
-### Procedimiento Experimental
+### Procedimiento Experimental (Viejo)
 Dado que las pruebas se realizaron en laboratorio, se simuló la caída de lluvia aplicando gotas de agua sobre el sensor. El procedimiento seguido fue el siguiente:
 
 - Se encendió el sistema y se verificó la correcta visualización de los valores en la pantalla LCD y en el monitor serie del ordenador.
@@ -102,7 +102,7 @@ Dado que las pruebas se realizaron en laboratorio, se simuló la caída de lluvi
 - Se ajustó el umbral de activación del buzzer para detectar diferentes niveles de humedad.
 - Se realizaron varias repeticiones del experimento para comprobar la estabilidad del sistema y la consistencia de las lecturas.
 
-### Resultados y Análisis
+### Resultados y Análisis (Viejo)
 
 Tras la realización de las pruebas en laboratorio, el prototipo demostró ser funcional y adecuado para la detección de niveles de lluvia. A través del sensor YL-83, se lograron identificar tres niveles de agua: bajo (no hay lluvia), medio (llueve), alto (aguacero) y crítico (emergencia!), lo que permitió una clasificación efectiva de la intensidad de la precipitación simulada.
 
