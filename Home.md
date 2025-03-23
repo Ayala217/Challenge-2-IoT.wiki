@@ -117,28 +117,27 @@ En términos generales, el sistema cumplió con el propósito de detectar lluvia
 
 ## Autoevaluación del protocolo de pruebas
 
-Para garantizar un correcto funcionamiento e identificación de posibles errores en el montaje del circuito, se tuvo en cuenta los siguientes puntos:
+Para evaluar un correcto funcionamiento e identificación de posibles errores en el montaje del circuito, se realizaron las pruebas pertinentes para la construcción de un sistema óptimo y que cumpla con su función principal.
 
-- Prueba de componentes del sistema: Se verificó que componentes como el LCD, Buzzer y Sensor tengan un funcionamiento correcto para así descartar que existan fallas directamente de alguno de estos.
+- Prueba de componentes del sistema: Se verificó que componentes como el buzzer, sensor de agua y sensor de lluvia tengan un funcionamiento correcto con el fin de descartar fallos provenientes directamente de estos.
 
-- Prueba de detección de lluvia: Una vez montado el circuito, se verificó que el sensor arrojara en la terminal de la IDE los valores correspondientes a los niveles bajo (no hay lluvia), medio (llueve), alto (aguacero) y crítico (emergencia!) de lluvia, simulando con cantidades diferentes de agua.
+- Prueba de detección de lluvia: Una vez montado el circuito, se verificó que el sensor arrojara en el tablero de control y la terminal de la IDE los valores correctamente, variando la cantidad de agua aplicada a este mismo, analizando los valores arrojados y evaluando si posee un correcto funcionamiento.
 
-- Prueba de la alarma: Verificación de que, al momento de llegar a un nivel alto de lluvia, se verifique que se arroje el valor en la terminal y la correcta activación de la alarma en dicho nivel, asimismo probando que no se active en el nivel bajo o medio.
+- Prueba de detección de nivel de agua: Protocolo similar al aplicado con el sensor de lluvia: realizar pruebas con cantidades de agua variadas para evaluar si se cumple correctamente con los niveles bajo, normal y alto a partir de lo detectado por los sensores.
 
-- Prueba de visualización de valores en el LCD: Así como se tienen valores arrojados en la terminal del código programado para el montaje, que al mismo tiempo se muestre correctamente dicha información en la pantalla del LCD.
+- Prueba de la alarma: Verificación de que, al momento de llegar a un nivel alto de agua, se verifique que se arroje el nivel correcto en el tablero de control y la correcta activación de la alarma en dicho nivel, asimismo evaluando que ante un nivel normal o bajo, esta no se active.
 
-Con estas pruebas principalmente se verificó un correcto de funcionamiento tanto de los componentes en individual como en conjunto para un montaje que cumpla correctamente con su función asimismo se revisaron detalles adicionales como el ruido o mala conexión de cables que causaba fallos en el funcionamiento del sistema. Para la parte lógica de programación se analizaba como se comportaba el circuito y que detalles erróneos surgían para así identificar que líneas causaban dichos errores.  
+- Prueba de visualización de valores en el tablero de control: Que todo valor detectado por los sensores sea procesado y visualizado correctamente en el tablero de control, teniendo en cuenta las pruebas antes mencionadas para los sensores, analizando si existen inconvenientes en la fecha, valor de precipitación, nivel de agua y el identificador para realizar los ajustes pertinentes.
+
+Estas pruebas contribuyeron con la verificación de que cada componente funcionara sin inconvenientes para así asegurar que el montaje completo cumpliese con su funcionamiento principal; asimismo, se revisaron detalles adicionales como la mala conexión de cables o conexión incorrecta de los pines configurados previamente que posiblemente estuviesen causando fallos en el funcionamiento del sistema. Para la parte lógica del código, se realizaban las pruebas antes mencionadas para descartar fallos físicos y analizar qué apartado lógico del código causaba fallos.  
 
 ## Conclusiones 
-El desarrollo del montaje experiencial fue bastante dinámico al momento de su construcción debido a que no se presentaron muchas fallas a lo largo del proceso asimismo la verificación previa de los componentes fue esencial para verificar un buen estado de cada elemento empleado para así evitar fallas técnicas provenientes de estos que puedan afectar a todo el montaje.
+El desarrollo del montaje al ser una continuación directa de lo ya construido anteriormente, supuso un reto debido a los ajustes que se le realizó para optimizar su funcionamiento y que garantizara correctamente la implementación de un tablero de control alojado en un servidor web para el monitoreo en tiempo real de las variables de interés. 
 
-La simplicidad del sistema garantizó un montaje sin muchas complejidades, baja cantidad de recursos y una comprensión clara de la estructura del mismo para futuras implementaciones y mantenimientos que puedan servir para dar con un producto lo más optimo y eficiente posible para este contexto en especifico.
-
-El prototipo funcional demostró operar de forma correcta y con precisión con respecto a la recopilación de información que determine el nivel de lluvia con el fin que este mismo determine cuando activar los actuadores correspondientes que reflejen en que momento existe una subida alta y que funja como un sistema de alertas y visualización de la información de cada situación.
+Fue vital tener en cuenta las correcciones dadas por el docente para el reto de proyecto anterior para realizar los ajustes pertinentes para esta nueva oportunidad y así dar con un montaje que cumpla con mayor profundidad y exactitud los requisitos de éxito del montaje establecidos previamente y dar con un funcionamiento optimo y claro.
 
 ### Retos Presentados
 - Falta de cables: Algunos componentes requerían un tipo de cable especifico como lo fueron los jumpers macho-hembra o hembra-hembra, pero no se tenia a la mano para la construcción del montaje dichos cables por lo cual se replanteó el cableado mediante cables macho-macho y aquellos disponibles en el kit dado por el docente.
-- Ruido: Este elemento alteraba la señal que se transmitía a lo largo de los componentes lo cual afecta un correcto funcionamiento del mismo.
 - Fallo del LCD: El LCD que se tenia por parte del equipo no imprimía correctamente los valores e incluso la pantalla se congelaba hasta tal punto que se mostraban caracteres ilegibles de lo que se suponía debía mostrar, se empleó el LCD provisto por el kit.
 - Código: Este mismo es la instrucción o cerebro principal que da orden a cada uno de los componentes del montaje, pero este mismo presentaba fallas o inconsistencias de lo que realmente debía realizar por lo que se debió reescribir ciertas líneas del código hasta dar con el funcionamiento optimo.
 
