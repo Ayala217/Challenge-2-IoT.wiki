@@ -2,13 +2,14 @@
 
 ## Resumen General
 
-Este proyecto presenta un sistema de detección de altas precipitaciones utilizando un Arduino, un sensor de lluvia, una pantalla LCD 16x2 y un buzzer. El objetivo de realizar la detección de lluvia es el de poder avisar mediante una alarma automática las crecidas de ríos que representen un riesgo para las poblaciones ubicadas en lugares cercanos a cuerpos hidrográficos.
+Teniendo en cuenta el anterior planteamiento del proyecto acerca de un sistema de detección de crecidas de ríos debido a altas precipitaciones que se presentan en la zona, ahora se introduce la monitorización y detección en tiempo real de las variables por medio de un tablero de control.
 
-La estructura del sistema funciona de forma que cuando el sensor de lluvia (analógico) detecta la presencia de gotas de agua genera una señal que será procesada por el Arduino. Según el umbral configurado y calculado, se traducen los datos del sensor de lluvia en valores de precipitación y así poder activar la alarma al momento de entrar en el rango de riesgo elevado.
+Se emplea un ESP32, sensores de agua, sensor de lluvia y un buzzer para lograr el diseño físico y un servidor web para la visualización de los datos de interés en el tablero de control, teniendo en cuenta el registro de datos de precipitación y datos del nivel del agua para determinar el umbral de riesgo para así activar la alarma al momento de entrar en un nivel alto de riesgo.
+
 
 ### Motivación
 
-El desarrollo del prototipo de detección de lluvia ha sido impulsado por la necesidad de poder avisar con anticipación las crecidas de ríos y por ende, una inundación que genere numerosos daños y pérdidas en locaciones donde se puedan dar estas situaciones. El objetivo principal es brindar un sistema sencillo de implementar, en el que sea sencillo tener una visualización sobre los datos de precipitación, acompañado a un sistema de alerta automática cuando el riesgo de inundación sea demasiado alto.
+Así como el planteamiento anterior, la motivación se determina a partir de la necesidad de avisar con anticipación las crecidas de los ríos debido a altas precipitaciones con el fin de evitar daños por inundación a las zonas aledañas y posteriormente a más áreas de la ciudad.  El objetivo principal se mantiene con el añadido de implementar un tablero de control para monitorear y detectar estas crecidas de los ríos acompañado de una alarma que notifique si existe un nivel alto detectado asimismo con la visualización de las variables de interés para analizar patrones de riesgo.
 
 ### Justificación
 
