@@ -2,28 +2,28 @@
 
 ## Resumen General
 
-Teniendo en cuenta el anterior planteamiento del proyecto acerca de un sistema de detección de crecidas de ríos debido a altas precipitaciones que se presentan en la zona, ahora se introduce la monitorización y detección en tiempo real de las variables por medio de un tablero de control.
+Teniendo en cuenta el planteamiento base del proyecto acerca de un sistema de detección de crecidas de ríos debido a altas precipitaciones que se presentan en zonas aledañas a cuerpos hidrográficos. Ahora se introduce la monitorización y detección en tiempo real de las variables de interés por medio de un tablero de control.
 
-Se emplea un ESP32, sensores de agua, sensor de lluvia y un buzzer para lograr el diseño físico y un servidor web para la visualización de los datos de interés en el tablero de control, teniendo en cuenta el registro de datos de precipitación y datos del nivel del agua para determinar el umbral de riesgo para así activar la alarma al momento de entrar en un nivel alto de riesgo.
-
+Se emplea un ESP32, sensores de agua, sensor de lluvia y un buzzer para realizar la detección en tiempo real de los datos de las variables de interés y su procesamiento para determinar el umbral en el cual se encuentra la situación en la zona, teniendo en cuenta que ante un nivel alto de crecida de los ríos, se activará una alarma como notificación, asimismo el envío de datos a un tablero de control alojado en un servidor web para la monitorización en tiempo real de estas variables.
 
 ### Motivación
 
-Así como el planteamiento anterior, la motivación se determina a partir de la necesidad de avisar con anticipación las crecidas de los ríos debido a altas precipitaciones con el fin de evitar daños por inundación a las zonas aledañas y posteriormente a más áreas de la ciudad.  El objetivo principal se mantiene con el añadido de implementar un tablero de control para monitorear y detectar estas crecidas de los ríos acompañado de una alarma que notifique si existe un nivel alto detectado asimismo con la visualización de las variables de interés para analizar patrones de riesgo.
-
-### Justificación
+Así como el planteamiento anterior, la motivación recae en la necesidad de avisar con anticipación, las crecidas de los ríos debido a altas precipitaciones con el fin de evitar daños por inundación a las zonas aledañas y posteriormente a más áreas de la ciudad.  El objetivo principal se mantiene con el sistema de alerta para notificar las crecidas en base a la recopilación de datos por medio de los sensores, con el añadido de implementar un tablero de control que funja como una herramienta clave para el monitoreo constante del comportamiento de la zona y así evaluar patrones de riesgo que puedan contribuir a estrategias de mitigación.
+ 
+### Justificación (Viejo)
 
 El uso del Arduino Uno junto al sensor de lluvia YL-83 permite una implementación sencilla debido a que no presenta un sistema complejo de conexiones, por otra parte, el total del sistema no utiliza componentes de alto costo, por lo que la implementación del mismo no debería presentar limitaciones por presupuesto. Además, al integrar el actuador buzzer, se dispone de un sistema capaz de generar una notificación inmediata mediante la emisión de un sonido de alerta ante la presencia de una posible crecida de río. En último lugar, la pantalla LCD 16x2 permite la visualización de datos en tiempo real sobre lo detectado por el sensor de lluvia, permitiendo así tener datos precisos sobre los niveles de lluvia.
 
 
 ### Estructura de la documentación
 * Resumen general
+** HUSIS
 * Solución Propuesta 
 * Configuración Experimental
 * Autoevaluación del protocolo de pruebas
 * Conclusiones
 
-## Solución Propuesta
+## Solución Propuesta (Viejo)
 
 ### Restricciones de Diseño Identificadas
 
@@ -71,7 +71,7 @@ Cabe recalcar que en el esquema no se observa el sensor de lluvia YL-83 debido a
 1. **Protocolo de comunicación I2C:** El protocolo I2C, "[...]_conocido como Inter-Integrated Circuit, es un protocolo que permite la comunicación entre múltiples dispositivos mediante solo dos hilos: uno para los datos (SDA) y otro para el reloj (SCL). Es ampliamente utilizado en sistemas embebidos por su simplicidad y eficacia para conectar componentes como sensores, memorias y otros periféricos._"[2].  Se ha utilizado en el Arduino para permitir la comunicación con la pantalla LCD 16x2 a través de la libreria _LiquidCrystal_I2C_ para configurar la dirección de comunicación de la pantalla, que en este caso se utilizó la dirección 0x27.
 2. **Estándar de Usabilidad y Ergonomía en Interfaces Humanas ISO 9241:** El diseño del sistema cumple con el estándar ISO 9241 gracias a la facilidad de lectura de datos en la pantalla LCD 16x2, para la cual se consideró configurar el nivel de contraste, brillo...etc. 
 
-## Configuración Experimental
+## Configuración Experimental (Viejo)
 
 Para evaluar el funcionamiento del prototipo de detección de lluvia, se realizaron pruebas en un entorno de laboratorio. En este apartado se detallan los componentes utilizados, el montaje del sistema y el procedimiento experimental.
 
