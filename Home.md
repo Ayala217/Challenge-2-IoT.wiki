@@ -1,4 +1,4 @@
-# Desarrollo de un prototipo de un dispositivo detector de lluvia
+# Desarrollo de un sistema de alerta y monitoreo en tiempo real debido a las crecidas en los ríos por altas precipitaciones.
 
 ## Resumen General
 
@@ -132,18 +132,17 @@ Para evaluar un correcto funcionamiento e identificación de posibles errores en
 Estas pruebas contribuyeron con la verificación de que cada componente funcionara sin inconvenientes para así asegurar que el montaje completo cumpliese con su funcionamiento principal; asimismo, se revisaron detalles adicionales como la mala conexión de cables o conexión incorrecta de los pines configurados previamente que posiblemente estuviesen causando fallos en el funcionamiento del sistema. Para la parte lógica del código, se realizaban las pruebas antes mencionadas para descartar fallos físicos y analizar qué apartado lógico del código causaba fallos.  
 
 ## Conclusiones 
-El desarrollo del montaje al ser una continuación directa de lo ya construido anteriormente, supuso un reto debido a los ajustes que se le realizó para optimizar su funcionamiento y que garantizara correctamente la implementación de un tablero de control alojado en un servidor web para el monitoreo en tiempo real de las variables de interés. 
+El desarrollo del montaje al ser una continuación directa de lo ya construido anteriormente, supuso un reto debido a los ajustes que se le realizó para corregir su funcionamiento y que garantizara correctamente la implementación de un tablero de control alojado en un servidor web para el monitoreo en tiempo real de las variables de interés. Para los ajustes fueron vitales las correcciones dadas por el docente para el reto anterior para realizar precisamente los ajustes pertinentes y así dar con un montaje que cumpla con mayor profundidad y exactitud los requisitos de éxito del montaje establecidos previamente y dar con un funcionamiento optimo y claro.
 
-Fue vital tener en cuenta las correcciones dadas por el docente para el reto de proyecto anterior para realizar los ajustes pertinentes para esta nueva oportunidad y así dar con un montaje que cumpla con mayor profundidad y exactitud los requisitos de éxito del montaje establecidos previamente y dar con un funcionamiento optimo y claro.
+Fue vital diseñar un montaje que garantizara simplicidad y claridad en su construcción puesto que resulta ventajoso a la hora de realizar ajustes, mantenimiento e integración de nuevas funcionalidades que aporten a un sistema más completo y útil. Un diseño simple evita las ambigüedades o confusiones a la hora de realizar algún tipo de acción en el mismo teniendo en cuenta que ayuda a un desarrollo mucho mas continuo y sin dar lugar a interpretaciones erróneas.  
 
 ### Retos Presentados
-- Falta de cables: Algunos componentes requerían un tipo de cable especifico como lo fueron los jumpers macho-hembra o hembra-hembra, pero no se tenia a la mano para la construcción del montaje dichos cables por lo cual se replanteó el cableado mediante cables macho-macho y aquellos disponibles en el kit dado por el docente.
-- Fallo del LCD: El LCD que se tenia por parte del equipo no imprimía correctamente los valores e incluso la pantalla se congelaba hasta tal punto que se mostraban caracteres ilegibles de lo que se suponía debía mostrar, se empleó el LCD provisto por el kit.
-- Código: Este mismo es la instrucción o cerebro principal que da orden a cada uno de los componentes del montaje, pero este mismo presentaba fallas o inconsistencias de lo que realmente debía realizar por lo que se debió reescribir ciertas líneas del código hasta dar con el funcionamiento optimo.
+- Hilo diferente para la medición: (Depende si lo logramos)
+- Código: Uno de los puntos mas discutidos a lo largo del desarrollo experiencial debido a que retrasó mucho el continuar con el desarrollo debido a que se registraba en todo momento un nivel de agua alto. Se revisó con pruebas a los sensores si era un fallo físico del componente hasta que se determinó que la lógica de programación debido a que cuando se aplicaba una cantidad considerable de agua este nivel se registraba como bajo por lo tanto al modificar la línea de código el funcionamiento se corrigió.
 
 ### Trabajo Futuro
 
-Para implementaciones a largo plazo se puede tener la comunicación a largas distancias que permita que el sistema de alertas y visualización de información se conecte a dispositivos alejados de la zona asimismo implementar sensores que puedan recopilar información climática que pueda servir para realizar estimaciones sobre el clima y la elaboración de patrones de riesgo para evitar situaciones que comprometan la integridad de los agentes cercanos a la zona en cuestión.
+Este prototipo supone un avance que antes no se había contemplado antes pero contribuye a fijar un plan a largo plazo para ofrecer una mayor cantidad de funcionalidades para el tablero de control no solo incluyendo una tabla de registro histórico sino también agregando graficas, patrones de riesgo e incluso cálculos para contemplar diferentes escenarios con sus posibles estrategias de mitigación para la anticipación de alguna situación de riesgo que pueda comprometer a la sociedad en cuestión.
 
 ## Referencias
 
