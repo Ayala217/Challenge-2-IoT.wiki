@@ -10,9 +10,9 @@ Se emplea un ESP32, sensores de agua, sensor de lluvia y un buzzer para realizar
 
 Así como el planteamiento anterior, la motivación recae en la necesidad de avisar con anticipación, las crecidas de los ríos debido a altas precipitaciones con el fin de evitar daños por inundación a las zonas aledañas y posteriormente a más áreas de la ciudad.  El objetivo principal se mantiene con el sistema de alerta para notificar las crecidas en base a la recopilación de datos por medio de los sensores, con el añadido de implementar un tablero de control que funja como una herramienta clave para el monitoreo constante del comportamiento de la zona y así evaluar patrones de riesgo que puedan contribuir a estrategias de mitigación.
  
-### Justificación (Viejo)
+### Justificación 
 
-El uso del Arduino Uno junto al sensor de lluvia YL-83 permite una implementación sencilla debido a que no presenta un sistema complejo de conexiones, por otra parte, el total del sistema no utiliza componentes de alto costo, por lo que la implementación del mismo no debería presentar limitaciones por presupuesto. Además, al integrar el actuador buzzer, se dispone de un sistema capaz de generar una notificación inmediata mediante la emisión de un sonido de alerta ante la presencia de una posible crecida de río. En último lugar, la pantalla LCD 16x2 permite la visualización de datos en tiempo real sobre lo detectado por el sensor de lluvia, permitiendo así tener datos precisos sobre los niveles de lluvia.
+El uso del dispositivo ESP32 junto al sensor de lluvia YL-83 y los sensores de agua permiten construir un sistema de detección y recolección de datos sobre la lluvia y el nivel del agua del río, de forma que sea sencillo enviar los datos a una página web gracias a la funcionalidad de conectividad Wi-Fi de la ESP32. Por otra parte, el sistema también presenta una funcionalidad de alerta inmediata que se enciende cuando se detecta un nivel alto del río y se apaga automáticamente cuando el nivel del río vuelve a un estado seguro.
 
 
 ### Estructura de la documentación
