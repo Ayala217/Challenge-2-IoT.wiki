@@ -17,7 +17,6 @@ El uso del dispositivo ESP32 junto al sensor de lluvia YL-83 y los sensores de a
 
 ### Estructura de la documentación
 * Resumen general
-** HUSIS
 * Solución Propuesta 
 * Configuración Experimental
 * Autoevaluación del protocolo de pruebas
@@ -172,7 +171,7 @@ El desarrollo del montaje al ser una continuación directa de lo ya construido a
 Fue vital diseñar un montaje que garantizara simplicidad y claridad en su construcción, puesto que resulta ventajoso a la hora de realizar ajustes, mantenimiento e integración de nuevas funcionalidades que aporten a un sistema más completo y útil. Un diseño simple evita las ambigüedades o confusiones a la hora de realizar algún tipo de acción en el mismo, teniendo en cuenta que ayuda a un desarrollo mucho más continuo y sin dar lugar a interpretaciones erróneas.
 
 ### Retos Presentados
-- Hilo diferente para la medición: (Depende si lo logramos)
+- Hilo diferente para la medición: Se presentaron inconvenientes al momento de realizar la compilación con el código que incluía un hilo diferente para la medición, lo cual llevó a que se llevaran a cabo pruebas con un solo hilo para descartar errores y verificar que todas las demás funcionalidades operaran correctamente.
 - Código: Uno de los puntos más discutidos a lo largo del desarrollo experiencial, debido a que retrasó mucho el continuar con el desarrollo, debido a que se registraba en todo momento un nivel de agua alto. Se revisó con pruebas a los sensores si era un fallo físico del componente hasta que se determinó que era la lógica de programación, debido a que cuando se aplicaba una cantidad considerable de agua, este nivel se registraba como bajo; por lo tanto, al modificar la línea de código, el funcionamiento se corrigió.
 
 ### Trabajo Futuro
