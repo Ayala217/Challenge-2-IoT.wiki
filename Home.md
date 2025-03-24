@@ -23,7 +23,7 @@ El uso del dispositivo ESP32 junto al sensor de lluvia YL-83 y los sensores de a
 * Autoevaluación del protocolo de pruebas
 * Conclusiones
 
-## Solución Propuesta (Viejo)
+## Solución Propuesta
 
 ### Restricciones de Diseño Identificadas
 
@@ -57,10 +57,7 @@ En primer lugar, se utiliza la librería _WiFi.h_ en el código de la ESP32 para
 
 
 
-
-
-
-### Arquitectura propuesta: (Viejo)
+### Arquitectura propuesta: 
 
 ![diagrama de bloques drawio](https://github.com/user-attachments/assets/db6c17bb-6529-4b1a-9863-8a8ddefc85cd)
 
