@@ -35,7 +35,15 @@ Después de haber analizado los requisitos solicitados por el sistema, se plante
 
 _¿Cómo funciona el sensor de lluvia?_
 
-Según la empresa Dualtronica, el dispositivo YL-83 "_permite detectar gotas de lluvia, es como un sensor de lluvia, y seguimiento de humedad y se puede utilizar para una variedad de condiciones climáticas. Convierte en números la señal de referencia de salida output AO. La salida analógica “AO” puede ser conectada al puerto “AD” de un microcontrolador para detectar la intensidad de la humedad y la precipitación. "[1] Con base en lo anterior, es posible establecer niveles de intensidad de lluvia a partir de los valores proporcionados por el sensor. Esto permite identificar diferentes grados de intensidad de lluvia y, en consecuencia, emitir alertas tempranas sobre el riesgo de inundación, facilitando la toma de medidas preventivas.
+Según la empresa Dualtronica, el dispositivo YL-83 "_permite detectar gotas de lluvia, es como un sensor de lluvia, y seguimiento de humedad y se puede utilizar para una variedad de condiciones climáticas. Convierte en números la señal de referencia de salida output AO. La salida analógica “AO” puede ser conectada al puerto “AD” de un microcontrolador para detectar la intensidad de la humedad y la precipitación. "[1] Con base en lo anterior, es posible establecer niveles de intensidad de lluvia a partir de distintas pruebas realizadas sobre la cantidad de agua presente y el valor dado por el sensor, por lo que teniendo en cuenta que entre más alto sea el valor, menor es la intensidad de lluvia, se ha definido el siguiente umbral bajo criterio propio:
+
+* **Lluvia nula:** Dentro del intérvalo de 4095 a 3500.
+
+* **Lluvia moderada:** Dentro del intérvalo de 3500 a 2000.
+
+* **Lluvia intensa:** Dentro del intérvalo de 2000 a 800.
+
+* **Lluvia torrencial:** Dentro del intérvalo de 800 a 0.
 
 _¿Cómo detectan los sensores de agua el nivel del río?_
 
@@ -49,7 +57,9 @@ Los sensores de agua digitales se colocarían en un punto del río, ubicado uno 
 
 _¿Cómo se envían y se muestran los datos en una página web?_
 
-En primer lugar, se utiliza la librería _WiFi.h_ en el código de la ESP32 para activar la conexión inalámbrica del dispositivo, seguido de conectar el dispositivo a una red WiFi deseada para así poder enviar la información a una base de datos en la nube creada en la plataforma _Supabase_, de esta forma, los datos enviados por la ESP32 se van almacenando en una única tabla para su posterior visualización en el tablero de control. Una vez realizada la conexión y configuración de almacenamiento de información en una nube, se planteó utilizar el estilo de arquitectura REST basado en peticiones HTTP debido a la familiaridad de los integrantes del grupo con este estilo de desarrollo, además de presentar experiencia con la conexión de bases de datos en Supabase, de esta manera, el siguiente paso fue utilizar el framework de _Spring Boot_ en Java para implementar la arquitectura REST. La estructura de este componente quedó conformada por un único _Endpoint_ encargado de obtener toda la información de la base de datos. Después de haber finalizado y comprobado el funcionamiento de la obtención de datos mediante el "endpoint", hacía falta tener una interfaz para visualizar los datos de forma cómoda, por lo que se decidió utilizar JavaScript junto a la biblioteca React para diseñar la interfaz y obtener los datos a través del endpoint creado anteriormente.
+En primer lugar, se utiliza la librería _WiFi.h_ en el código de la ESP32 para activar la conexión inalámbrica del dispositivo, seguido de conectar el dispositivo a una red WiFi deseada para así poder enviar la información a una base de datos en la nube creada en la plataforma _Supabase_, de esta forma, los datos enviados por la ESP32 se van almacenando en una única tabla para su posterior visualización en el tablero de control. Una vez realizada la conexión y configuración de almacenamiento de información en una nube, se planteó utilizar el estilo de arquitectura REST basado en peticiones HTTP debido a la familiaridad de los integrantes del grupo con este estilo de desarrollo, además de presentar experiencia con la conexión de bases de datos en Supabase, de esta manera, el siguiente paso fue utilizar el framework de _Spring Boot_ en Java para implementar la arquitectura REST. La estructura de este componente quedó conformada por un único _Endpoint<sup>1</sup>_ encargado de obtener toda la información de la base de datos. Después de haber finalizado y comprobado el funcionamiento de la obtención de datos mediante el "endpoint", hacía falta tener una interfaz para visualizar los datos de forma cómoda, por lo que se decidió utilizar JavaScript junto a la biblioteca React para diseñar la interfaz y obtener los datos a través del endpoint creado anteriormente.
+
+##### **Endpoint<sup>1</sup>**: Se define como "_[...] una ubicación digital donde una interfaz de programación de aplicaciones (API) recibe llamadas de API, también conocidas como solicitudes de API, para recursos en su servidor. Los endpoints de API son componentes de éstas y suelen adoptar la forma de URL, o localizadores uniformes de recursos._ [2]
 
 ![image](https://github.com/user-attachments/assets/bf191c19-1cc9-4ce9-b10a-445b90434234)
  
