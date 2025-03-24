@@ -25,13 +25,40 @@ El uso del dispositivo ESP32 junto al sensor de lluvia YL-83 y los sensores de a
 
 ## Solución Propuesta (Viejo)
 
-### Restricciones de Diseño Identificadas (Viejo)
+### Restricciones de Diseño Identificadas
 
-Para poder empezar a crear el sistema de detección de niveles de lluvia, fue necesario analizar la situación presentada y los materiales disponibles en el área de laboratorio, con base en esto, el grupo del desarrollo propuso utilizar el Arduino UNO debido a que se tenía la limitación de no crear una red de comunicación inalámbrica, por lo que se decidió utilizar un dispositivo con el que se estuviera familiarizado hasta el momento. Una vez decidido el sistema embebido sobre el que se iba a trabajar, había que implementar un dispositivo que permitiera detectar la crecida de ríos. Tras analizar las principales causas de las crecidas, se determinó que las altas precipitaciones son un factor clave en la generación de inundaciones. Con base en esto, se optó por utilizar el sensor de lluvia YL-83, ampliamente empleado en sistemas de monitoreo climático. Con el dispositivo Arduino y el sensor de lluvia definidos, hacía falta el sistema automático de alarma y la visualización en tiempo real de los datos sobre la precipitación, por lo que se propuso implementar un buzzer para la alarma, pues este emitiría un pitido en caso de que el sensor detecte un valor de precipitación que represente un riesgo, además, la inclusión de la pantalla LCD 16x2 permitiría visualizar datos específicos sobre la precipitación en tiempo real.
+Después de haber analizado los requisitos solicitados por el sistema, se planteó usar nuevamente el sensor de lluvia YL-83, pero además se tuvo en cuenta las recomendaciones dadas en el anterior _Challenge_, por lo que se decidió implementar los sensores de agua para integrar una medición directa del nivel de agua del río, dejando así la medición de intensidad de lluvia como un dato adicional que podría ayudar a las autoridades locales a encontrar patrones entre la intensidad de lluvia y la altura del río. Por otra parte, se ha decidido que para el presente _Challenge_ ya no era adecuado seguir utilizando el Arduino UNO debido a que se requiere el envío de datos en tiempo real a una página web, por lo que en este caso se optó por el uso de la ESP32, la cual cuenta con la funcionalidad Wi-Fi que permite dicho envío de datos mediante una conexión inalámbrica. Para la funcionalidad de notificación inmediata se ha decidido seguir utilizando el buzzer, el cual se enciende de forma automática cuando los sensores de agua detectan un alto nivel del río. Cabe recalcar que la selección de dispositivos estuvo influenciada bajo la disponibilidad de sensores y sistemas embebidos presentes en el kit proporcionado por el laboratorio, además de ser dispositivos de bajo costo y sencillos de implementar y conectar.
 
-### Arquitectura Propuesta - ¿Cómo funciona el sensor de lluvia? (Viejo)
 
-Según la empresa Dualtronica, el dispositivo "_permite detectar gotas de lluvia, es como un sensor de lluvia, y seguimiento de humedad y se puede utilizar para una variedad de condiciones climáticas. Convierte en números la señal de referencia de salida output AO. La salida analógica “AO” puede ser conectada al puerto “AD” de un microcontrolador para detectar la intensidad de la humedad y la precipitación. "[1] Con base en lo anterior, es posible establecer niveles de intensidad de lluvia a partir de los valores proporcionados por el sensor. Esto permite identificar diferentes grados de intensidad de lluvia y, en consecuencia, emitir alertas tempranas sobre el riesgo de inundación, facilitando la toma de medidas preventivas.
+
+### Arquitectura Propuesta  
+
+_¿Cómo funciona el sensor de lluvia?_
+
+Según la empresa Dualtronica, el dispositivo YL-83 "_permite detectar gotas de lluvia, es como un sensor de lluvia, y seguimiento de humedad y se puede utilizar para una variedad de condiciones climáticas. Convierte en números la señal de referencia de salida output AO. La salida analógica “AO” puede ser conectada al puerto “AD” de un microcontrolador para detectar la intensidad de la humedad y la precipitación. "[1] Con base en lo anterior, es posible establecer niveles de intensidad de lluvia a partir de los valores proporcionados por el sensor. Esto permite identificar diferentes grados de intensidad de lluvia y, en consecuencia, emitir alertas tempranas sobre el riesgo de inundación, facilitando la toma de medidas preventivas.
+
+_¿Cómo detectan los sensores de agua el nivel del río?_
+
+Los sensores de agua digitales se colocarían en un punto del río, ubicado uno en la parte baja y otro en la parte alta. De esta manera, el sensor inferior detectará la presencia de agua cuando el nivel del río alcance la misma altura a la que está ubicado el primer sensor y el sensor superior funcionaría de la misma forma pero en la parte elevada, de esta forma, se pueden definir tres niveles del río según las lecturas de los sensores:
+
+* **Nivel alto:** Cuando ambos sensores están detectando la presencia de agua, indicando así que el río puede estar a punto de desbordarse.
+
+* **Nivel normal:** Cuando sólo el sensor inferior está detectando agua, lo que indica un nivel estable para la altura del río.
+
+* **Nivel bajo:** Cuando ningún sensor está detectando agua, lo que indica la ausencia de riesgo de inundación.
+
+_¿Cómo se envían y se muestran los datos en una página web?_
+
+En primer lugar, se utiliza la librería _WiFi.h_ en el código de la ESP32 para activar la conexión inalámbrica del dispositivo, seguido de conectar el dispositivo a una red WiFi deseada para así poder enviar la información a una base de datos en la nube creada en la plataforma _Supabase_, de esta forma, los datos enviados por la ESP32 se van almacenando en una única tabla para su posterior visualización en el tablero de control. Una vez realizada la conexión y configuración de almacenamiento de información en una nube, se planteó utilizar el estilo de arquitectura REST basado en peticiones HTTP debido a la familiaridad de los integrantes del grupo con este estilo de desarrollo, además de presentar experiencia con la conexión de bases de datos en Supabase, de esta manera, el siguiente paso fue utilizar el framework de _Spring Boot_ en Java para implementar la arquitectura REST. La estructura de este componente quedó conformada por un único _Endpoint_ encargado de obtener toda la información de la base de datos. Después de haber finalizado y comprobado el funcionamiento de la obtención de datos mediante el "endpoint", hacía falta tener una interfaz para visualizar los datos de forma cómoda, por lo que se decidió utilizar JavaScript junto a la biblioteca React para diseñar la interfaz y obtener los datos a través del endpoint creado anteriormente.
+
+![image](https://github.com/user-attachments/assets/bf191c19-1cc9-4ce9-b10a-445b90434234)
+ 
+#### Fig. 1. Página web del tablero de control
+
+
+
+
+
 
 ### Arquitectura propuesta: (Viejo)
 
