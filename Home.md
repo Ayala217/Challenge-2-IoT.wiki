@@ -59,9 +59,10 @@ En primer lugar, se utiliza la librería _WiFi.h_ en el código de la ESP32 para
 
 ### Arquitectura propuesta: 
 
-![diagrama de bloques drawio](https://github.com/user-attachments/assets/db6c17bb-6529-4b1a-9863-8a8ddefc85cd)
+![Diagrama sin título drawio (1)](https://github.com/user-attachments/assets/fe94365d-f8f9-4b6e-974c-1249c944b324)
 
-#### Fig. 1. Diagrama de bloques del sistema detector de lluvia
+
+#### Fig. 2. Diagrama de bloques del sistema detector de nivel del río
 
 ### Criterios de diseño establecidos (Viejo)
 
