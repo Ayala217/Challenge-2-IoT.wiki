@@ -86,10 +86,14 @@ La selección de componenentes y la estructuración del sistema fueron realizado
 
 #### _Fig. 3. Diagrama UML del sistema_ 
 
-![image](https://github.com/user-attachments/assets/86075f69-4e20-47cd-a96e-24a0278f55fc)
+![image](https://github.com/user-attachments/assets/60c38498-428c-40d7-8988-0754a68d05f8)
+
+#### _Fig. 4. Diagrama UML del código aplicado en la ESP32_
+
+Cabe recalcar que para el funcionamiento del sistema se ha dividido la ejecución del código en dos hilos: leer los sensores y enviar los datos, en los que se captura la información proporcionada por los sensores y se activa la conexión WiFi para enviar la información a la base de datos respectivamente.
 
 
-#### _Fig. 3. Diagrama UML del código aplicado en el Arduino_
+
 
 ### Esquemático del hardware diseñado
 
