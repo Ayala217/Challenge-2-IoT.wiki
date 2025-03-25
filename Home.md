@@ -64,8 +64,6 @@ En primer lugar, se utiliza la librería _WiFi.h_ en el código de la ESP32 para
  
 #### Fig. 1. Página web del tablero de control
 
-
-
 ### Arquitectura propuesta: 
 
 ![Diagrama sin título drawio (1)](https://github.com/user-attachments/assets/fe94365d-f8f9-4b6e-974c-1249c944b324)
@@ -73,37 +71,37 @@ En primer lugar, se utiliza la librería _WiFi.h_ en el código de la ESP32 para
 
 #### Fig. 2. Diagrama de bloques del sistema detector de nivel del río
 
-### Criterios de diseño establecidos (Viejo)
+### Criterios de diseño establecidos
 
 La selección de componenentes y la estructuración del sistema fueron realizados bajo los siguientes parámetros:
 
-* **Familiaridad con los componentes**: Teniendo en cuenta que el grupo del proyecto poseía experiencia con el Arduino y la pantalla LCD, se optó por escoger dichos dispositivos debido a la facilidad a la hora de utilizarlos por cualquiera de los integrantes.
+* **Disponibilidad de conexión inalámbrica**: La elección del sistema embebido ESP32 fue influenciada por su funcionalidad WiFi, pues el sistema requería la transmisión de información a una base de datos en la nube, por lo que fue vital contar con dicha funcionalidad. 
 
-* **Interfaz de usuario intuitiva**:  La elección de la pantalla LCD 16x2 y el buzzer fue una estrategia óptima para brindar un sistema de alerta de crecida de ríos sencillo de entender, pues la pantalla muestra con precisión los datos de intensidad de lluvia y el buzzer se activa de forma automática en caso de riesgo extremo.
+* **Interfaz de usuario accesible**: El diseño del tablero de control fue realizado teniendo en cuenta todos los patrones posibles (colores que resalten información, datos presentados en formato de tabla...etc.) para que cualquier persona pueda entender los datos visualizados.   
 
-* **Implementación sencilla**: Para el desarrollo y montaje del sistema se tuvo en cuenta la facilidad de implementación, asegurando que el sistema fuera accesible y de rápida integración, para lograr esto, se evitó utilizar componentes de gran complejidad y se priorizó el uso de dispositivos ampliamente conocidos y utilizados.
+* **Implementación sencilla**: Para el montaje del sistema se ha tenido en cuenta la facilidad al momento de integrar todos los componentes físicos del sistema, a esto se debe la elección dada de sensores, pues ninguno presenta mayor complicación en sus conexiones.
 
-![fty drawio](https://github.com/user-attachments/assets/702d4ea3-5de1-46a8-9251-6c7333eb7990)
+![UML drawio](https://github.com/user-attachments/assets/9d253f9c-4d5c-4147-bf45-e5f64c83631e)
 
-#### _Fig. 2. Diagrama UML del sistema_ 
+
+#### _Fig. 3. Diagrama UML del sistema_ 
 
 ![image](https://github.com/user-attachments/assets/86075f69-4e20-47cd-a96e-24a0278f55fc)
 
 
 #### _Fig. 3. Diagrama UML del código aplicado en el Arduino_
 
-### Esquemático del hardware diseñado (Viejo)
+### Esquemático del hardware diseñado
 
-![image](https://github.com/user-attachments/assets/e742ef33-820c-4c8e-ba2d-3f36790ee71b)
+Teniendo en cuenta que el presente _Challenge_ toma como base lo desarrollado anteriormente, es decir, que también presenta como objetivo realizar la medición del nivel de altura de un río, se ha decidido tomar la misma estructura usada en el primer _Challenge_, pero con la adición de los sensores de agua y cambiando el Arduino UNO por la ESP32.
 
-#### _Fig. 4. Esquema del hardware realizado en Tinkercad_
+### Estándares de ingeniería en el desarrollo 
 
-Cabe recalcar que en el esquema no se observa el sensor de lluvia YL-83 debido a que el editor Tinkercad no posee el dispositivo, de igual forma, se conecta el Pin A0 como referencia del pin al que se va a conectar el sensor para la transmisión de datos.
+1. **IEEE 802.11 (WiFi Standard):** Fue utilizado en el desarrollo del sistema para realizar la conexión inalámbrica mediante la librería _WiFi.h_. La ESP32 realiza la conexión con la banda de frecuencia de 2.4 GHz debido a su mayor alcance y eficiencia energética para el sistema embebido.
 
-### Estándares de ingeniería en el desarrollo (Viejo)
+2. **HTTP/1.1 (RFC 2616):** Es el protocolo de comunicación que define la comunicación entre cliente y servidor mediante solicitudes y respuestas HTTP. Es utilizado en el sistema para enviar los datos desde la ESP32 a la base de datos mediante una petición **POST**.
 
-1. **Protocolo de comunicación I2C:** El protocolo I2C, "[...]_conocido como Inter-Integrated Circuit, es un protocolo que permite la comunicación entre múltiples dispositivos mediante solo dos hilos: uno para los datos (SDA) y otro para el reloj (SCL). Es ampliamente utilizado en sistemas embebidos por su simplicidad y eficacia para conectar componentes como sensores, memorias y otros periféricos._"[2].  Se ha utilizado en el Arduino para permitir la comunicación con la pantalla LCD 16x2 a través de la libreria _LiquidCrystal_I2C_ para configurar la dirección de comunicación de la pantalla, que en este caso se utilizó la dirección 0x27.
-2. **Estándar de Usabilidad y Ergonomía en Interfaces Humanas ISO 9241:** El diseño del sistema cumple con el estándar ISO 9241 gracias a la facilidad de lectura de datos en la pantalla LCD 16x2, para la cual se consideró configurar el nivel de contraste, brillo...etc. 
+3. **CORS (Cross-Origin Resource Sharing):** Se define como "[...] _un mecanismo de seguridad implementado por los navegadores web para permitir que los recursos de una página web sean solicitados desde otro dominio que no sea el dominio desde el cual se originó la propia página._"[3]. Es utilizado en el componente Backend para que el Frontend pueda acceder a los datos obtenidos por el Endpoint definido.
 
 ## Configuración Experimental (Viejo)
 
@@ -182,7 +180,9 @@ Este prototipo supone un avance que antes no se había contemplado, pero contrib
 
 [1] Dualtronica. Sensor de lluvia YL-83. Disponible en : https://dualtronica.com/sensores/107-sensor-de-lluvia.html?srsltid=AfmBOor2iZzRlKRdJLE9DSA9sLlAPVfNJaVny35pRBVcNoJ4CgMIr1xa
 
-[2] Control Automático Educación. Comunicación I2C en Microcontroladores PIC: Guía Completa con Ejemplos. Disponible en: https://controlautomaticoeducacion.com/sistemas-embebidos/microcontroladores-pic/comunicacion-i2c/
+[2] IBM. ¿Qué es un endpoint de API?. Disponible en: https://www.ibm.com/es-es/topics/api-endpoint
+
+[3] okITup. CORS: Qué es y cómo funciona el Cross-Origin Resource Sharing. Disponible en: https://okitup.com/blog/que-es-y-como-funciona-el-cors/
 
 
 
