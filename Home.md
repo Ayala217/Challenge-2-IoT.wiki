@@ -174,11 +174,20 @@ Fue vital diseñar un montaje que garantizara simplicidad y claridad en su const
 
 ### Retos Presentados
 - Hilo diferente para la medición: Se presentaron inconvenientes al momento de realizar la compilación con el código que incluía un hilo diferente para la medición, lo cual llevó a que se llevaran a cabo pruebas con un solo hilo para descartar errores y verificar que todas las demás funcionalidades operaran correctamente.
+- Desactivación de alarma: No se logró integrar la desactivación de alarma de forma inalámbrica desde el tablero de control debido a errores de compilación que luego de muchas pruebas no se llegó a algo concreto.
 - Código: Uno de los puntos más discutidos a lo largo del desarrollo experiencial, debido a que retrasó mucho el continuar con el desarrollo, debido a que se registraba en todo momento un nivel de agua alto. Se revisó con pruebas a los sensores si era un fallo físico del componente hasta que se determinó que era la lógica de programación, debido a que cuando se aplicaba una cantidad considerable de agua, este nivel se registraba como bajo; por lo tanto, al modificar la línea de código, el funcionamiento se corrigió.
 
 ### Trabajo Futuro
 
 Este prototipo supone un avance que antes no se había contemplado, pero contribuye a fijar un plan a largo plazo para ofrecer una mayor cantidad de funcionalidades para el tablero de control, no solo incluyendo una tabla de registro histórico, sino también agregando gráficas, patrones de riesgo e incluso cálculos para contemplar diferentes escenarios con sus posibles estrategias de mitigación para la anticipación de alguna situación de riesgo que pueda comprometer a la sociedad en cuestión.
+
+## Acta de Responsabilidad
+
+Para el Challenge en primera instancia entre los miembros del grupo se tuvo en cuenta las recomendaciones dadas por el docente hacía el montaje para así realizar los ajustes pertinentes y continuar con las nuevas implementaciones solicitadas dentro del marco de contexto de este nuevo reto.
+
+- Los miembros del equipo a la hora de realizar el montaje el día 19 de Marzo con el kit de componentes para su construcción, constó de un estudiante encargado de manejar el código para el funcionamiento mientras los otros dos se encargaron de la conexión del montaje físico. 
+- Se presentaron ciertos inconvenientes que fueron ajustados por los miembros del equipo teniendo en cuenta que uno probó cada componente físico, uno revisó el comportamiento de la información en la base de datos y el otro analizó el código para identificar el origen del error presentado.
+- Luego de su construcción se dispuso de los días 29, 30 y 31 de Marzo para la elaboración de la documentación, vídeo e incluso corrección de errores del montaje. Cada miembro del equipo se encargó de revisar cada apartado de la documentación mientras que uno se encargó de la edición y organización del vídeo explicativo para que todos en conjunto realizaran las revisiones y ajustes finales previo a la entrega de todo el material solicitado
 
 ## Referencias
 
