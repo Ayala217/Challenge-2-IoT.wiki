@@ -188,6 +188,7 @@ Para el Challenge en primera instancia entre los miembros del grupo se tuvo en c
 - Los miembros del equipo a la hora de realizar el montaje el día 19 de Marzo con el kit de componentes para su construcción, constó de un estudiante encargado de manejar el código para el funcionamiento mientras los otros dos se encargaron de la conexión del montaje físico. 
 - Se presentaron ciertos inconvenientes que fueron ajustados por los miembros del equipo teniendo en cuenta que uno probó cada componente físico, uno revisó el comportamiento de la información en la base de datos y el otro analizó el código para identificar el origen del error presentado.
 - Luego de su construcción se dispuso de los días 29, 30 y 31 de Marzo para la elaboración de la documentación, vídeo e incluso corrección de errores del montaje. Cada miembro del equipo se encargó de revisar cada apartado de la documentación mientras que uno se encargó de la edición y organización del vídeo explicativo para que todos en conjunto realizaran las revisiones y ajustes finales previo a la entrega de todo el material solicitado
+- Como ultima parte, se presentó el Challenge el día 26 de Marzo con la respectiva explicación y demostración del montaje, recibiendo la retroalimentación del docente.
 
 ## Referencias
 
