@@ -1,4 +1,4 @@
-# Desarrollo de un sistema de alerta y monitoreo en tiempo real debido a las crecidas en los ríos por altas precipitaciones.
+# Desarrollo de un sistema de alerta y monitoreo en tiempo real de crecidas en los ríos
 
 ## Resumen General
 
