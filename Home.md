@@ -107,49 +107,46 @@ Teniendo en cuenta que el presente _Challenge_ toma como base lo desarrollado an
 
 3. **CORS (Cross-Origin Resource Sharing):** Se define como "[...] _un mecanismo de seguridad implementado por los navegadores web para permitir que los recursos de una página web sean solicitados desde otro dominio que no sea el dominio desde el cual se originó la propia página._"[3]. Es utilizado en el componente Backend para que el Frontend pueda acceder a los datos obtenidos por el Endpoint definido.
 
-## Configuración Experimental (Viejo)
+## Configuración Experimental
 
-Para evaluar el funcionamiento del prototipo de detección de lluvia, se realizaron pruebas en un entorno de laboratorio. En este apartado se detallan los componentes utilizados, el montaje del sistema y el procedimiento experimental.
+Para validar el funcionamiento del prototipo IoT desarrollado, se llevaron a cabo pruebas experimentales en un entorno de laboratorio. Estas pruebas estuvieron orientadas a verificar la respuesta de los sensores de lluvia y agua, la activación del sistema de alerta y la transmisión de datos a la plataforma web para la monitorización en tiempo real.
 
-### Descripción del Prototipo (Viejo)
+### Descripción del Prototipo
+
 El sistema experimental estuvo compuesto por los siguientes elementos:
 
-- Microcontrolador: Arduino UNO, encargado de procesar la señal del sensor y controlar los dispositivos de salida.
-- Sensor de lluvia YL-83: Detecta la presencia de gotas de agua sobre su superficie.
-- Módulo de alarma: Buzzer que emite un sonido cuando el sensor detecta un nivel de lluvia que supera el umbral establecido.
-- Pantalla LCD 16x2: Muestra en tiempo real los valores obtenidos por el sensor.
+- Microcontrolador: ESP32 con conectividad Wi-Fi.
+- Un sensor de lluvia YL-83
+- Dos sensores de nivel de agua digitales.
+- Módulo de Alerta: Buzzer que emite un sonido cuando se llega a un nivel alto.
 - Protoboard y cables de conexión: Facilitó la interconexión de los componentes sin necesidad de soldadura.
-- Fuente de alimentación: El Arduino se alimentó directamente desde un ordenador mediante un cable USB.
+- Plataforma de visualización: Base de datos en Supabase y dashboard en React.
+- Red Wi-Fi estable: Para el envío de datos en tiempo real.
 
-### Montaje del Sistema (Viejo)
-El montaje del sistema se realizó sobre una mesa de trabajo en el laboratorio, siguiendo estos pasos:
+### Montaje del Sistema
+ 
+El montaje del sistema se realizó sobre una base estable dentro del laboratorio. El ESP32 se conectó a los sensores y al buzzer a través de un protoboard, utilizando cables de conexión para facilitar modificaciones y ajustes durante las pruebas. Los sensores de agua y de lluvia fueron colocados sobre una mesa de trabajo en el laboratorio. Sobre los sensores se vertió agua cuidadosamente para evaluar su respuesta. Esta configuración permitió una evaluación precisa de su desempeño en condiciones controladas.
 
-- Se conectó el sensor YL-83 a la protoboard, estableciendo las conexiones con el módulo de comparador de voltaje incluido en el sensor.
-- Se enlazó el sensor con el Arduino UNO mediante cables de conexión.
-- Se incorporó la pantalla LCD 16x2 y se configuró para visualizar los valores registrados por el sensor.
-- Se añadió el buzzer y se programó para activarse cuando la lectura del sensor superara un umbral determinado.
-- Se estableció la comunicación con el ordenador a través del cable USB, permitiendo la alimentación del sistema.
+### Procedimiento Experimental
 
-### Procedimiento Experimental (Viejo)
-Dado que las pruebas se realizaron en laboratorio, se simuló la caída de lluvia aplicando gotas de agua sobre el sensor. El procedimiento seguido fue el siguiente:
+**Sensor de Lluvia:** Se vertieron diferentes cantidades de agua sobre el sensor YL-83 y se registraron los valores de salida analógica para verificar que se correspondieran con los umbrales definidos anteriormente.
 
-- Se encendió el sistema y se verificó la correcta visualización de los valores en la pantalla LCD y en el monitor serie del ordenador.
-- Se aplicaron pequeñas cantidades de agua sobre el sensor, observando la variación de los valores de salida.
-- Se ajustó el umbral de activación del buzzer para detectar diferentes niveles de humedad.
-- Se realizaron varias repeticiones del experimento para comprobar la estabilidad del sistema y la consistencia de las lecturas.
+**Sensores de Agua:** Se vertió agua sobre los sensores de nivel de agua en diferentes cantidades:
+- Ningún sensor detectando agua: Nivel bajo.
+- Solo el sensor inferior detectando agua: Nivel normal.
+- Ambos sensores detectando agua: Nivel alto (alarma activada).
 
-### Resultados y Análisis (Viejo)
+**Activación del Sistema de Alerta:** Se verificó que el buzzer se activara automáticamente cuando ambos sensores de agua detectaban un nivel alto del río.
 
-Tras la realización de las pruebas en laboratorio, el prototipo demostró ser funcional y adecuado para la detección de niveles de lluvia. A través del sensor YL-83, se lograron identificar tres niveles de agua: bajo (no hay lluvia), medio (llueve), alto (aguacero) y crítico (emergencia!), lo que permitió una clasificación efectiva de la intensidad de la precipitación simulada.
+**Envío y Visualización de Datos:** Se comprobó que los datos capturados por los sensores fueran enviados correctamente a la base de datos en Supabase y visualizados en la interfaz web desarrollada en React.
 
-Los principales resultados obtenidos fueron los siguientes:
+### Resultados y Análisis
 
-- Precisión en la detección: El sensor respondió correctamente a la aplicación de gotas de agua, mostrando variaciones en la lectura en función de la cantidad de líquido acumulado en su superficie.
-- Respuesta del activador: La activación del buzzer se produjo casi de manera instantánea cuando el sensor alcanzó el umbral de "nivel alto".
-- Visualización en tiempo real: La pantalla LCD mostró los valores registrados de manera clara y en concordancia con los datos visualizados en el monitor serie del ordenador.
-- Estabilidad del sistema: Las mediciones fueron consistentes a lo largo de las diferentes pruebas, sin presentar fluctuaciones erráticas o falsas detecciones.
+Tras la realización de las pruebas experimentales, se confirmó que el sistema responde adecuadamente a las variaciones en las condiciones simuladas. El sensor de lluvia YL-83 permitió categorizar la intensidad de la lluvia de acuerdo con los umbrales predefinidos, mientras que los sensores de agua detectaron eficazmente los diferentes niveles del río, activando la alerta cuando era necesario.
 
-En términos generales, el sistema cumplió con el propósito de detectar lluvia y clasificarla en distintos niveles. Estos resultados indican que el prototipo tiene potencial para ser utilizado en aplicaciones de monitoreo de lluvias y prevención de inundaciones, con posibles mejoras en la calibración del sensor y la integración con otros sistemas de alerta.
+La transmisión de datos a la base de datos en Supabase se llevó a cabo sin inconvenientes, y la interfaz de usuario en React presentó los datos de manera clara y en tiempo real. El sistema de alerta con el buzzer funcionó según lo esperado, permitiendo una notificación inmediata en caso de niveles de agua peligrosos.
+
+En general, los resultados obtenidos indican que el sistema tiene un buen desempeño en condiciones controladas. Para futuras mejoras, es sugerido realizar pruebas en un entorno real para evaluar la robustez del sistema ante condiciones ambientales variables y posibles interferencias en la transmisión de datos.
 
 ## Autoevaluación del protocolo de pruebas
 
