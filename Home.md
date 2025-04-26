@@ -150,13 +150,13 @@ En general, los resultados obtenidos indican que el sistema tiene un buen desemp
 
 ## Autoevaluación del protocolo de pruebas
 
-Para evaluar un correcto funcionamiento e identificación de posibles errores en el montaje del circuito, se realizaron las pruebas pertinentes para la construcción de un sistema óptimo y que cumpla con su función principal.
+Para evaluar un correcto funcionamiento e identificación de posibles errores en el montaje del circuito, almacenamiento y transmisión de datos se realizó lo siguiente para mitigar posibles errores.
 
-- Prueba de componentes del sistema: Se verificó que componentes como el buzzer, sensor de agua y sensor de lluvia tengan un funcionamiento correcto con el fin de descartar fallos provenientes directamente de estos.
+- Prueba de componentes del sistema: Se verificó que sensores y actuadores como el buzzer, sensor de agua y sensor de lluvia tengan un funcionamiento correcto con el fin de descartas posibles fallos de cada uno de estos con respecto a la recolección de los datos o su activación en base a la programación.
 
-- Prueba de detección de lluvia: Una vez montado el circuito, se verificó que el sensor arrojara en el tablero de control y la terminal de la IDE los valores correctamente, variando la cantidad de agua aplicada a este mismo, analizando los valores arrojados y evaluando si posee un correcto funcionamiento.
+- Prueba de detección de lluvia: Una vez montado el circuito, se verificó que el sensor arrojara en el tablero de control y la terminal de la IDE los valores con precisión y sin errores variando la cantidad de agua aplicada con el fin de confirmar su buen funcionamiento.
 
-- Prueba de detección de nivel de agua: Protocolo similar al aplicado con el sensor de lluvia: realizar pruebas con cantidades de agua variadas para evaluar si se cumple correctamente con los niveles bajo, normal y alto a partir de lo detectado por los sensores.
+- Prueba de detección de nivel de agua: Similar con el sensor de lluvia, se realizaron pruebas para cada nivel (BAJO, NORMAL y ALTO), teniendo en cuenta que primero si ningún sensor detectaba agua el nivel debía aparecer como BAJO ya sea en la terminal o el tablero de control, si el sensor de abajo detectaba agua estaba en nivel NORMAL y por ultimo si ambos sensores detectaban agua el nivel debía ser ALTO.
 
 - Prueba de la alarma: Verificación de que, al momento de llegar a un nivel alto de agua, se verifique que se arroje el nivel correcto en el tablero de control y la correcta activación de la alarma en dicho nivel, asimismo evaluando que ante un nivel normal o bajo, esta no se active.
 
