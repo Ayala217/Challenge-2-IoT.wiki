@@ -185,8 +185,8 @@ Como cierre, todo el camino realizado a través de los tres challenges será fun
 Este sistema IoT con la plataforma IoT usada para la visualización del tablero de control contribuye a la integración de un montón de funcionalidades y métricas de evaluación frente al comportamiento ambiental de la zona, para así tener una herramienta de monitoreo que contribuya a la elaboración de estrategias de mitigación frente a posibles riesgos que puedan presentarse, teniendo gráficos, un registro histórico con más variables, informes estadísticos, entre otras funciones. Para el montaje incluso se pueden incluir más sensores ambientales para tener en cuenta más condiciones que puedan incidir en los cambios que pueda presentar la zona y estar anticipados con un sistema de alerta más sofisticado. La idea es que el producto sea escalable y garantice un fácil mantenimiento para siempre tener un mejoramiento continuo.
 
 ## Acta de Responsabilidad
-Lugar: Chía, Cundinamarca
-Fecha: 27 de abril de 2025
+- Lugar: Chía, Cundinamarca
+- Fecha: 27 de abril de 2025
 
 ### Integrantes del grupo
 - Juan Sebastián Ayala Silva
