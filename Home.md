@@ -2,7 +2,7 @@
 
 ## Resumen General
 
-Teniendo en cuenta el planteamiento base del proyecto de los dos challenges previos acerca de un sistema de detección de crecidas de ríos debido a altas precipitaciones que se presentan en zonas aledañas, y además se introdujo el concepto de un tablero de control, ahora, en esta instancia, se deben capturar los datos para ser almacenados en una base de datos antes de ser enviados hacia una plataforma IoT basada en la nube que es clave para la visualización de los datos y el registro histórico de los mismos. 
+Teniendo en cuenta el planteamiento base del proyecto de los dos challenges previos acerca de un sistema de detección de crecidas de ríos debido a altas precipitaciones que se presentan en zonas aledañas, y además se introdujo el concepto de un tablero de control, ahora, en esta instancia, se deben capturar los datos para ser almacenados en una base de datos antes de ser enviados hacia una plataforma IoT basada en la nube como tablero de control que es clave para la visualización de los datos y el registro histórico de los mismos. 
 
 Se emplean sensores de agua, sensor de lluvia y un buzzer para realizar la detección en tiempo real de los datos de nivel de agua y lluvia para determinar el umbral en el cual se encuentra la situación en la zona, teniendo en cuenta que ante un nivel alto de crecida de los ríos se activará una alarma como notificación. Asimismo, se emplea para el montaje una ESP32 y Raspberry Pi que contribuyen a que los datos capturados por los sensores sean almacenados en una base de datos para posteriormente ser enviados a la plataforma IoT, como se mencionó anteriormente.
 
@@ -160,7 +160,7 @@ Para evaluar un correcto funcionamiento e identificación de posibles errores en
 
 - Prueba de la alarma: Al momento de que se alcance un nivel ALTO de agua, la alarma debe activarse y se debe verificar que no lo haga en el nivel BAJO y NORMAL. Se apoya en las pruebas de detección de nivel de agua previamente enunciadas para evaluar el funcionamiento de la alarma.
 
-- Prueba de visualización de valores en el tablero de control: Que todo valor detectado por los sensores sea procesado y visualizado correctamente en el tablero de control, teniendo en cuenta las pruebas antes mencionadas para los sensores, verificando errores como retrasos, fallas en la transmisión o envío de datos incorrectos o mal visualizados.
+- Prueba de visualización de valores en el tablero de control (Plataforma IoT): Que todo valor detectado por los sensores sea procesado y visualizado correctamente en el tablero de control, teniendo en cuenta las pruebas antes mencionadas para los sensores, verificando errores como retrasos, fallas en la transmisión, envío de datos incorrectos o mal visualizados.
 
 - Prueba de transmisión y almacenamiento: Esta parte fue vital debido a que los datos capturados debían ser almacenados y luego transmitidos a la plataforma IoT. Para ello, en primer lugar, se realizó en el CMD como administrador mediante SSH pruebas de conexión e instalación correcta de paquetes. Para ello, también se revisó en todo momento que variables como la URL, el token o la red fuesen correctos para descartar fallos de este tipo; asimismo, se hicieron pruebas de que, al momento de almacenar y posteriormente transmitir los datos, estos sí llegarían consistentemente a la plataforma, siempre comparando los valores arrojados por los sensores en la terminal con los visualizados en la plataforma, garantizando así un correcto funcionamiento, teniendo en cuenta muy de cerca los protocolos mencionados anteriormente.
 
@@ -174,22 +174,43 @@ Teniendo en cuenta la complejidad que a simple vista puede significar un sistema
 Como cierre, todo el camino realizado a través de los tres challenges será fundamental para el eventual desarrollo del proyecto final, debido a que los conocimientos, montaje, correcciones por el docente y los errores identificados servirán como la preparación necesaria para desarrollar un producto eficiente y con un funcionamiento óptimo, teniendo estos challenges como guía, con el fin de garantizar el mejoramiento continuo de las fortalezas adquiridas e identificar las debilidades persistentes para ahora saber mitigarlas hacia el final del curso.
 
 ### Retos Presentados
-- Hilo diferente para la medición: Se presentaron inconvenientes al momento de realizar la compilación con el código que incluía un hilo diferente para la medición, lo cual llevó a que se llevaran a cabo pruebas con un solo hilo para descartar errores y verificar que todas las demás funcionalidades operaran correctamente.
-- Desactivación de alarma: No se logró integrar la desactivación de alarma de forma inalámbrica desde el tablero de control debido a errores de compilación que luego de muchas pruebas no se llegó a algo concreto.
-- Código: Uno de los puntos más discutidos a lo largo del desarrollo experiencial, debido a que retrasó mucho el continuar con el desarrollo, debido a que se registraba en todo momento un nivel de agua alto. Se revisó con pruebas a los sensores si era un fallo físico del componente hasta que se determinó que era la lógica de programación, debido a que cuando se aplicaba una cantidad considerable de agua, este nivel se registraba como bajo; por lo tanto, al modificar la línea de código, el funcionamiento se corrigió.
+- Desactivación de alarma: Nuevamente no se logró integrar la desactivación de la alarma de forma inalámbrica desde el tablero de control. Luego de realizar muchas pruebas con el código y montaje, no fue posible llegar a esta función.
+
+- Código de programación: Este punto trajo consigo inconvenientes y, durante el desarrollo del sistema IoT, se presentaron muchos errores de compilación para los cuales se identificó la línea que daba problemas para así dar solución al error, debido a que esto ralentizaba mucho llegar a la meta de completar el sistema de la manera más eficiente posible.
+
+- Transmisión de datos: El punto central del challenge, debido a que siempre, en el momento cumbre de realizar el envío de datos a la plataforma IoT, existían errores directamente que impedían el envío. Los datos se enviaban, pero no se visualizaban, o simplemente todo el montaje dejaba de funcionar repentinamente, por lo cual se tomó mucho más tiempo del debido para poder solucionar la transmisión, ya que, a fin de cuentas, era lo que alimentaba al tablero de control por medio de la plataforma IoT para su visualización.
 
 ### Trabajo Futuro
 
-Este prototipo supone un avance que antes no se había contemplado, pero contribuye a fijar un plan a largo plazo para ofrecer una mayor cantidad de funcionalidades para el tablero de control, no solo incluyendo una tabla de registro histórico, sino también agregando gráficas, patrones de riesgo e incluso cálculos para contemplar diferentes escenarios con sus posibles estrategias de mitigación para la anticipación de alguna situación de riesgo que pueda comprometer a la sociedad en cuestión.
+Este sistema IoT con la plataforma IoT usada para la visualización del tablero de control contribuye a la integración de un montón de funcionalidades y métricas de evaluación frente al comportamiento ambiental de la zona, para así tener una herramienta de monitoreo que contribuya a la elaboración de estrategias de mitigación frente a posibles riesgos que puedan presentarse, teniendo gráficos, un registro histórico con más variables, informes estadísticos, entre otras funciones. Para el montaje incluso se pueden incluir más sensores ambientales para tener en cuenta más condiciones que puedan incidir en los cambios que pueda presentar la zona y estar anticipados con un sistema de alerta más sofisticado. La idea es que el producto sea escalable y garantice un fácil mantenimiento para siempre tener un mejoramiento continuo.
 
 ## Acta de Responsabilidad
+Lugar: Chía, Cundinamarca
+Fecha: 27 de abril de 2025
 
-Para el Challenge, en primera instancia, entre los miembros del grupo se tuvo en cuenta las recomendaciones dadas por el docente hacia el montaje para así llevar a cabo los ajustes pertinentes y continuar con las nuevas implementaciones solicitadas dentro del marco de contexto de este nuevo reto.
+Integrantes del grupo
+- Juan Sebastián Ayala Silva
+- Ricardo Andrés Cortés Coronell
+- Julián Mauricio Zafra Moreno 
 
-- Los miembros del equipo a la hora de realizar el montaje el día 19 de marzo con el kit de componentes para su construcción constaron de un estudiante encargado de manejar el código para el funcionamiento, mientras los otros dos se encargaron de la conexión del montaje físico. 
-- Se presentaron ciertos inconvenientes que fueron ajustados por los miembros del equipo, teniendo en cuenta que uno probó cada componente físico, uno revisó el comportamiento de la información en la base de datos y el otro analizó el código para identificar el origen del error presentado.
-- Luego de su construcción, se dispuso de los días 29, 30 y 31 de marzo para la elaboración de la documentación, vídeo e incluso corrección de errores del montaje. Cada miembro del equipo se encargó de revisar cada apartado de la documentación, mientras que uno se encargó de la edición y organización del vídeo explicativo para que todos en conjunto realizaran las revisiones y ajustes finales previo a la entrega de todo el material solicitado.
-- Como última parte, se presentó el Challenge el día 26 de marzo con la respectiva explicación y demostración del montaje, recibiendo la retroalimentación del docente.
+Obligaciones de los integrantes
+- Asistencia a cada día de desarrollo del sistema IoT.
+- Cuidado, organización y devolución de los kits disponibles en el laboratorio.
+- Reporte instantáneo ante algún inconveniente con el desarrollo.
+- Responsabilidad con el montaje físico y digital del sistema IoT.
+- Revisión de cada aporte registrado en la documentación de cada integrante.
+
+Compromiso
+Los integrantes aceptan recibir la responsabilidad de desarrollar el sistema IoT planteado con el docente con la entrega prevista para el domingo 26 de abril de 2025, así como el cuidado y devolución de los kits prestados por el laboratorio. Se realizan los entregables con las indicaciones dadas previamente con el fin de presentar el mejor producto posible.
+
+Fechas de trabajo
+- 23 de abril: Clase de la asignatura Internet de las Cosas para desarrollar el sistema IoT
+- 24 de abril: Asistencia a laboratorio por 2 horas para continuar con el desarrollo.
+- 25 de abril: Segunda asistencia al laboratorio por 2 horas para la finalización del sistema IoT.
+- 26 de abril: Inicio de la construcción de la documentación y bases del video explicativo.
+- 27 de abril: Finalización de la documentación y vídeo explicativo para la entrega antes de la hora de vencimiento.
+
+Todos los integrantes se involucraron de lleno en el desarrollo del tercer challenge para así completarlo antes de la fecha y hora de vencimiento del mismo, cumpliendo con las indicaciones del profesor y documentando las funciones que no se lograron implementar.
 
 ## Referencias
 
