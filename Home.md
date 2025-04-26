@@ -188,22 +188,22 @@ Este sistema IoT con la plataforma IoT usada para la visualización del tablero 
 Lugar: Chía, Cundinamarca
 Fecha: 27 de abril de 2025
 
-Integrantes del grupo
+### Integrantes del grupo
 - Juan Sebastián Ayala Silva
 - Ricardo Andrés Cortés Coronell
 - Julián Mauricio Zafra Moreno 
 
-Obligaciones de los integrantes
+### Obligaciones de los integrantes
 - Asistencia a cada día de desarrollo del sistema IoT.
 - Cuidado, organización y devolución de los kits disponibles en el laboratorio.
 - Reporte instantáneo ante algún inconveniente con el desarrollo.
 - Responsabilidad con el montaje físico y digital del sistema IoT.
 - Revisión de cada aporte registrado en la documentación de cada integrante.
 
-Compromiso
+### Compromiso
 Los integrantes aceptan recibir la responsabilidad de desarrollar el sistema IoT planteado con el docente con la entrega prevista para el domingo 26 de abril de 2025, así como el cuidado y devolución de los kits prestados por el laboratorio. Se realizan los entregables con las indicaciones dadas previamente con el fin de presentar el mejor producto posible.
 
-Fechas de trabajo
+### Fechas de trabajo
 - 23 de abril: Clase de la asignatura Internet de las Cosas para desarrollar el sistema IoT
 - 24 de abril: Asistencia a laboratorio por 2 horas para continuar con el desarrollo.
 - 25 de abril: Segunda asistencia al laboratorio por 2 horas para la finalización del sistema IoT.
