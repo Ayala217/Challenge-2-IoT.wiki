@@ -103,7 +103,7 @@ Teniendo en cuenta que el presente _Challenge_ no requiere cambios físicos en e
 
 2. **HTTP/1.1 (RFC 2616):** Es el protocolo de comunicación que define la comunicación entre cliente y servidor mediante solicitudes y respuestas HTTP. Es utilizado en el sistema para enviar los datos desde la ESP32 a la base de datos mediante una petición **POST**. Utilizado para 
 
-3. **CORS (Cross-Origin Resource Sharing):** Se define como "[...] _un mecanismo de seguridad implementado por los navegadores web para permitir que los recursos de una página web sean solicitados desde otro dominio que no sea el dominio desde el cual se originó la propia página._"[3]. Es utilizado en el componente Backend para que el Frontend pueda acceder a los datos obtenidos por el Endpoint definido.
+3. **CORS (Cross-Origin Resource Sharing):** Se define como "[...] _un mecanismo de seguridad implementado por los navegadores web para permitir que los recursos de una página web sean solicitados desde otro dominio que no sea el dominio desde el cual se originó la propia página._"[2]. Es utilizado en el componente Backend para que el Frontend pueda acceder a los datos obtenidos por el Endpoint definido.
 
 4. **MQTT (ISO/IEC 20922:2016):** Es el protocolo de mensajería que define el modelo de suscripción y publicación basado en tópicos.
 
@@ -216,11 +216,9 @@ Todos los integrantes se involucraron de lleno en el desarrollo del tercer chall
 
 ## Referencias
 
-[1] Dualtronica. Sensor de lluvia YL-83. Disponible en : https://dualtronica.com/sensores/107-sensor-de-lluvia.html?srsltid=AfmBOor2iZzRlKRdJLE9DSA9sLlAPVfNJaVny35pRBVcNoJ4CgMIr1xa
+[1] Logicbus. Mosquitto MQTT. Presentación y guía básica de uso. Disponible en : https://www.logicbus.com.mx/blog/mosquitto-mqtt-presentacion-y-guia-basica-de-uso/
 
-[2] IBM. ¿Qué es un endpoint de API?. Disponible en: https://www.ibm.com/es-es/topics/api-endpoint
-
-[3] okITup. CORS: Qué es y cómo funciona el Cross-Origin Resource Sharing. Disponible en: https://okitup.com/blog/que-es-y-como-funciona-el-cors/
+[2] okITup. CORS: Qué es y cómo funciona el Cross-Origin Resource Sharing. Disponible en: https://okitup.com/blog/que-es-y-como-funciona-el-cors/
 
 
 
