@@ -129,26 +129,50 @@ El sistema experimental estuvo compuesto por los siguientes elementos:
  
 El montaje del sistema se realizó sobre una base estable dentro del laboratorio. El ESP32 se conectó a los sensores y al buzzer a través de un protoboard, utilizando cables de conexión para facilitar modificaciones y ajustes durante las pruebas. Los sensores de agua y de lluvia fueron colocados sobre una mesa de trabajo en el laboratorio. Sobre los sensores se vertió agua cuidadosamente para evaluar su respuesta. Esta configuración permitió una evaluación precisa de su desempeño en condiciones controladas.
 
+## Configuración Experimental
+
+Para validar el funcionamiento del prototipo IoT desarrollado, se llevaron a cabo pruebas experimentales en un entorno de laboratorio. Estas pruebas se realizaron simulando condiciones de lluvia y variaciones en el nivel del agua para verificar la correcta adquisición, almacenamiento y visualización de los datos, así como la funcionalidad de la alarma y la comunicación con la plataforma IoT.
+
+### Descripción del Prototipo
+
+El sistema experimental estuvo compuesto por los siguientes elementos:
+
+-   Microcontrolador: ESP32 con conectividad Wi-Fi
+-   Un sensor de lluvia YL-83
+-   Dos sensores de nivel de agua digitales.
+-   Módulo de Alerta: Buzzer que emite un sonido cuando se llega a un nivel alto.
+-   Gateway IoT: Raspberry Pi 5 (conectada a la misma red Wi-Fi que la ESP32)
+-   Broker MQTT: Mosquitto (instalado y ejecutándose en la Raspberry Pi 5)
+-   Interfaz de Usuario (Dashboard): Creado en la plataforma Ubidots.
+-  Protoboard y cables de conexión: Facilitó la conexión entre los sensores, actuador y ESP32.
+-   Red Wi-Fi común para la ESP32 y la Raspberry Pi 5.
+
+### Montaje del Sistema
+
+El montaje del sistema se realizó sobre una base estable dentro del laboratorio. Se conectó el sensor de lluvia YL-83 y los dos sensores de nivel de agua a la ESP32 para la adquisición de datos, utilizando una protoboard y cables de conexión para facilitar modificaciones y ajustes durante las pruebas. La ESP32 se conectó a la red Wi-Fi local para poder comunicar los datos vía MQTT a la Raspberry Pi 5, la cual actuó como el Gateway IoT. La Raspberry Pi 5, también conectada a la misma red Wi-Fi, tenía instalado y ejecutándose el broker MQTT Mosquitto y un script de Python para suscribirse a los tópicos de la ESP32 y publicar los datos en la plataforma IoT Ubidots para su visualización en el dashboard diseñado. La alimentación de los componentes se realizó mediante las fuentes correspondientes, y el buzzer se conectó a la ESP32 para la notificación local de niveles altos del río.
+
 ### Procedimiento Experimental
 
-**Sensor de Lluvia:** Se vertieron diferentes cantidades de agua sobre el sensor YL-83 y se registraron los valores de salida analógica para verificar que se correspondieran con los umbrales definidos anteriormente.
-
-**Sensores de Agua:** Se vertió agua sobre los sensores de nivel de agua en diferentes cantidades:
-- Ningún sensor detectando agua: Nivel bajo.
-- Solo el sensor inferior detectando agua: Nivel normal.
-- Ambos sensores detectando agua: Nivel alto (alarma activada).
-
-**Activación del Sistema de Alerta:** Se verificó que el buzzer se activara automáticamente cuando ambos sensores de agua detectaban un nivel alto del río.
-
-**Envío y Visualización de Datos:** Se comprobó que los datos capturados por los sensores fueran enviados correctamente a la base de datos en Supabase y visualizados en la interfaz web desarrollada en React.
+-   **Simulación de Lluvia:** Se vertió agua directamente sobre el sensor de lluvia YL-83 para simular diferentes intensidades de precipitación. 
+   
+-   **Simulación de Nivel del Río:** Se simuló el aumento del nivel del río sumergiendo los sensores de agua a diferentes alturas. Se verificó que la ESP32 publicara los datos del nivel del río (0: Bajo, 1: Normal, 2: Alto) en el tópico MQTT `river/monitoring`. 
+    
+-   **Comunicación MQTT Local (ESP32 - Raspberry Pi):** Se intentó que la Raspberry Pi 5, con el broker Mosquitto en ejecución, se suscribiera correctamente al tópico `river/monitoring` y recibiera los datos de intensidad de lluvia y nivel del río publicados por la ESP32.
+    
+-   **Comunicación MQTT con Plataforma IoT (Raspberry Pi - Ubidots):** Se intentó que el script de Python ejecutándose en la Raspberry Pi 5 publicara los datos recibidos del tópico `river/monitoring` a las variables correspondientes en la plataforma Ubidots (variable "lluvia" para la intensidad de lluvia y variable "nivel" para el nivel del río).
+    
+-   **Visualización en el Dashboard de Ubidots:** Se accedió al dashboard creado en Ubidots para verificar la correcta visualización en tiempo real de los datos de intensidad de lluvia y nivel del río. 
+    
+-   **Control de la Alarma desde Ubidots:** Se intentó enviar una señal de apagado de la alarma desde un widget en el dashboard de Ubidots. 
 
 ### Resultados y Análisis
+Los resultados de las pruebas confirmaron la correcta adquisición de datos de lluvia y nivel del río por parte de la ESP32 y su transmisión a la Raspberry Pi 5 mediante el protocolo MQTT. El broker Mosquitto en la Raspberry Pi actuó como intermediario eficaz, permitiendo que el script de Python publicara estos datos exitosamente en la plataforma IoT Ubidots para su visualización en tiempo real. El dashboard en Ubidots reflejó las variaciones en la intensidad de la lluvia y el nivel del río, aunque este último se representó numéricamente con códigos de color debido a limitaciones en la visualización de datos tipo String en la plataforma.
 
-Tras la realización de las pruebas experimentales, se confirmó que el sistema responde adecuadamente a las variaciones en las condiciones simuladas. El sensor de lluvia YL-83 permitió categorizar la intensidad de la lluvia de acuerdo con los umbrales predefinidos, mientras que los sensores de agua detectaron eficazmente los diferentes niveles del río, activando la alerta cuando era necesario.
+La funcionalidad de alerta local mediante el buzzer operó según lo esperado, activándose al detectarse un nivel alto del río por ambos sensores de agua. Sin embargo, no se logró establecer la comunicación bidireccional para desactivar remotamente el buzzer desde la plataforma Ubidots. A pesar de la correcta configuración de los tópicos MQTT y la lógica de retransmisión de la señal de apagado a través de la Raspberry Pi, la ESP32 no respondió a los comandos enviados desde Ubidots para silenciar la alarma.
 
-La transmisión de datos a la base de datos en Supabase se llevó a cabo sin inconvenientes, y la interfaz de usuario en React presentó los datos de manera clara y en tiempo real. El sistema de alerta con el buzzer funcionó según lo esperado, permitiendo una notificación inmediata en caso de niveles de agua peligrosos.
+Este resultado sugiere un posible problema en la suscripción del ESP32 al tópico de control del buzzer (`river/buzzer`) o en el procesamiento del mensaje de apagado recibido. Si bien la funcionalidad principal de monitoreo y alerta local se mantuvo operativa, la falta de control remoto de la alarma representa una limitación del sistema en su estado actual.
 
-En general, los resultados obtenidos indican que el sistema tiene un buen desempeño en condiciones controladas. Para futuras mejoras, es sugerido realizar pruebas en un entorno real para evaluar la robustez del sistema ante condiciones ambientales variables y posibles interferencias en la transmisión de datos.
+En general, los resultados obtenidos indican que el sistema tiene un buen desempeño en condiciones controladas. En futuras iteraciones, sería recomendable solucionar la comunicación bidireccional con la ESP32 para habilitar el control remoto de la alarma desde la plataforma Ubidots, mejorando así la funcionalidad y la capacidad de respuesta del sistema IoT.
 
 ## Autoevaluación del protocolo de pruebas
 
