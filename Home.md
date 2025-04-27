@@ -111,26 +111,6 @@ Teniendo en cuenta que el presente _Challenge_ no requiere cambios físicos en e
 
 ## Configuración Experimental
 
-Para validar el funcionamiento del prototipo IoT desarrollado, se llevaron a cabo pruebas experimentales en un entorno de laboratorio. Estas pruebas estuvieron orientadas a verificar la respuesta de los sensores de lluvia y agua, la activación del sistema de alerta y la transmisión de datos a la plataforma web para la monitorización en tiempo real.
-
-### Descripción del Prototipo
-
-El sistema experimental estuvo compuesto por los siguientes elementos:
-
-- Microcontrolador: ESP32 con conectividad Wi-Fi.
-- Un sensor de lluvia YL-83
-- Dos sensores de nivel de agua digitales.
-- Módulo de Alerta: Buzzer que emite un sonido cuando se llega a un nivel alto.
-- Protoboard y cables de conexión: Facilitó la interconexión de los componentes sin necesidad de soldadura.
-- Plataforma de visualización: Base de datos en Supabase y dashboard en React.
-- Red Wi-Fi estable: Para el envío de datos en tiempo real.
-
-### Montaje del Sistema
- 
-El montaje del sistema se realizó sobre una base estable dentro del laboratorio. El ESP32 se conectó a los sensores y al buzzer a través de un protoboard, utilizando cables de conexión para facilitar modificaciones y ajustes durante las pruebas. Los sensores de agua y de lluvia fueron colocados sobre una mesa de trabajo en el laboratorio. Sobre los sensores se vertió agua cuidadosamente para evaluar su respuesta. Esta configuración permitió una evaluación precisa de su desempeño en condiciones controladas.
-
-## Configuración Experimental
-
 Para validar el funcionamiento del prototipo IoT desarrollado, se llevaron a cabo pruebas experimentales en un entorno de laboratorio. Estas pruebas se realizaron simulando condiciones de lluvia y variaciones en el nivel del agua para verificar la correcta adquisición, almacenamiento y visualización de los datos, así como la funcionalidad de la alarma y la comunicación con la plataforma IoT.
 
 ### Descripción del Prototipo
