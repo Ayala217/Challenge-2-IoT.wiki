@@ -12,7 +12,8 @@ La motivación se mantiene con respecto a la necesidad de realizar un sistema Io
  
 ### Justificación 
 
-El uso del dispositivo ESP32 junto al sensor de lluvia YL-83 y los sensores de agua permiten construir un sistema de detección y recolección de datos sobre la lluvia y el nivel del agua del río, de forma que sea sencillo enviar los datos a una página web gracias a la funcionalidad de conectividad Wi-Fi de la ESP32. Por otra parte, el sistema también presenta una funcionalidad de alerta inmediata que se enciende cuando se detecta un nivel alto del río y se apaga automáticamente cuando el nivel del río vuelve a un estado seguro.
+El uso del dispositivo ESP32 junto al sensor de lluvia YL-83 y los sensores de agua permiten construir un sistema de detección y recolección de datos sobre la lluvia y el nivel del agua del río, esto junto a la implementación de la raspberry pi 5 que cumple el papel de ser el "puente" de datos entre el sistema y la plataforma IoT, es decir, que este actúa como el _Gateway IoT_ del sistema.
+
 
 
 ### Estructura de la documentación
@@ -26,48 +27,46 @@ El uso del dispositivo ESP32 junto al sensor de lluvia YL-83 y los sensores de a
 
 ### Restricciones de Diseño Identificadas
 
-Después de haber analizado los requisitos solicitados por el sistema, se planteó usar nuevamente el sensor de lluvia YL-83, pero además se tuvo en cuenta las recomendaciones dadas en el anterior _Challenge_, por lo que se decidió implementar los sensores de agua para integrar una medición directa del nivel de agua del río, dejando así la medición de intensidad de lluvia como un dato adicional que podría ayudar a las autoridades locales a encontrar patrones entre la intensidad de lluvia y la altura del río. Por otra parte, se ha decidido que para el presente _Challenge_ ya no era adecuado seguir utilizando el Arduino UNO debido a que se requiere el envío de datos en tiempo real a una página web, por lo que en este caso se optó por el uso de la ESP32, la cual cuenta con la funcionalidad Wi-Fi que permite dicho envío de datos mediante una conexión inalámbrica. Para la funcionalidad de notificación inmediata se ha decidido seguir utilizando el buzzer, el cual se enciende de forma automática cuando los sensores de agua detectan un alto nivel del río. Cabe recalcar que la selección de dispositivos estuvo influenciada bajo la disponibilidad de sensores y sistemas embebidos presentes en el kit proporcionado por el laboratorio, además de ser dispositivos de bajo costo y sencillos de implementar y conectar.
+Después de haber analizado los requisitos solicitados por el presente _Challenge #3_, se ha encontrado que a nivel de implementación física no era necesario aplicar ningún cambio sobre lo realizado en el pasado _Challenge #2_, esto se debe a que los presentes requisitos se enfocan en implementar la totalidad del ecosistema IoT, de forma que para agregar el dispositivo que actuaría como el _Gateway IoT_ se decidió utilizar la Raspberry Pi 5 proporcionada por el kit de laboratorio. Por otra parte, la selección de una plataforma IoT que permita la comunicación de datos con el Gateway IoT estuvo influenciada por la recomendación dada por el _Challenge #3_, por lo que se escogió _Ubidots_ como la plataforma IoT.
 
 
+## Arquitectura Propuesta  
 
-### Arquitectura Propuesta  
+### Recolección de datos de los sensores
 
-_¿Cómo funciona el sensor de lluvia?_
+Teniendo en cuenta que los datos a recolectar son los mismos requeridos en el pasado _Challenge_, no fue necesario aplicar ningún cambio sobre el sistema físico, de forma que la ESP32 sigue siendo la única encargada de recolectar los datos de los sensores con la única adición de que ahora también debe enviar los datos a la Raspberry Pi mediante el protocolo MQTT, además de recibir una señal que indique el apagado de la alarma.
 
-Según la empresa Dualtronica, el dispositivo YL-83 "_permite detectar gotas de lluvia, es como un sensor de lluvia, y seguimiento de humedad y se puede utilizar para una variedad de condiciones climáticas. Convierte en números la señal de referencia de salida output AO. La salida analógica “AO” puede ser conectada al puerto “AD” de un microcontrolador para detectar la intensidad de la humedad y la precipitación. "[1] Con base en lo anterior, es posible establecer niveles de intensidad de lluvia a partir de distintas pruebas realizadas sobre la cantidad de agua presente y el valor dado por el sensor, por lo que teniendo en cuenta que entre más alto sea el valor, menor es la intensidad de lluvia, se ha definido el siguiente umbral bajo criterio propio:
+Cabe recalcar que los criterios sobre la intensidad de lluvia y el nivel del río se mantienen para el presente _Challenge_.
 
-* **Lluvia nula:** Dentro del intérvalo de 4095 a 3500.
+### Conexión entre los dispositivos del ecosistema IoT
 
-* **Lluvia moderada:** Dentro del intérvalo de 3500 a 2000.
+En primer lugar fue necesario asegurarse que la ESP32 y la Raspberry Pi estén conectadas a la misma red, pues sin esto no sería posible la comunicación de datos dentro del sistema IoT. Una vez que se han conectado a la misma red, se procedió a configurar la Raspberry Pi mediante la conexión ssh al dispositivo, a continuación se observa el proceso detallado de esta configuracion:
 
-* **Lluvia intensa:** Dentro del intérvalo de 2000 a 800.
+1. **Instalación de Mosquitto: ** Definido como "_[...] un Broker de mensajería de código abierto (licencia EPL/EDL) que utiliza el protocolo de comunicación MQTT (en su versión 5.0, 3.1.1 y 3.1). Una de sus ventajas es su bajo consumo de datos y su compatibilidad de uso desde computadoras de baja gama hasta servidores industriales. El método de mensajería que usa MQTT (suscripción y publicación) permite su uso con facilidad en aplicaciones como el internet de las cosas, sensores, móviles, microcontroladores, entre otros._" [1]. Dentro de la Raspberry este se ejecuta como el broker MQTT local, permitiendo la suscripción de los dispositivos y la publicación de datos en los tópicos.
 
-* **Lluvia torrencial:** Dentro del intérvalo de 800 a 0.
+2. **Definición de los tópicos del sistema: ** Después de haber analizado los requisitos y el funcionamiento del sistema, se propusieron tres tópicos clave para la comunicación dentro del ecosistema, los cuales son: 
 
-_¿Cómo detectan los sensores de agua el nivel del río?_
+* **river/monitoring** como el tópico en el que la ESP32 se conecta para publicar los datos de los niveles de agua, de lluvia y al que la Raspberry se suscribe para recibir esos mismos datos.
 
-Los sensores de agua digitales se colocarían en un punto del río, ubicado uno en la parte baja y otro en la parte alta. De esta manera, el sensor inferior detectará la presencia de agua cuando el nivel del río alcance la misma altura a la que está ubicado el primer sensor y el sensor superior funcionaría de la misma forma pero en la parte elevada, de esta forma, se pueden definir tres niveles del río según las lecturas de los sensores:
+* **river/buzzer** es el tópico que maneja la señal para apagar la alarma desde la plataforma IoT, de forma que la raspberry publica los datos de apagado en el tópico y la ESP32 recibe ese dato para apagar la alarma.
 
-* **Nivel alto:** Cuando ambos sensores están detectando la presencia de agua, indicando así que el río puede estar a punto de desbordarse.
+* **/v1.6/devices/monitor/buzzer** es el tópico encargado de enviar la señal de apagado del buzzer desde Ubidots a la Raspberry, de forma que esta última reenvíe esa información al tópico de river/buzzer.
 
-* **Nivel normal:** Cuando sólo el sensor inferior está detectando agua, lo que indica un nivel estable para la altura del río.
+3. **Aplicación del script de Python en la Raspberry: ** Teniendo en cuenta que la Raspberry Pi tiene un sistema operativo en Linux, fue necesario crear el archivo donde estaría el script de python e instalar las librerías necesarias para el código, una vez cumplido con lo anterior, se escribió el código en el archivo, este cumple con la función de suscribirse a los tópicos mencionados para gestionar la comunicación, además de incluir la configuración de Ubidots para conexión con el mismo.
 
-* **Nivel bajo:** Cuando ningún sensor está detectando agua, lo que indica la ausencia de riesgo de inundación.
+4. **Configuración de la plataforma IoT y creación del dashboard: ** Para la recepción de datos desde la raspberry fue necesario crear unas variables dentro de la plataforma que serían las encargadas de recibir la información, como por ejemplo: la variable nivel recibiría el nivel del río indicado por los sensores de agua, la variable lluvia recibiría la intensidad de lluvia marcada por el sensor YL-83 y la variable buzzer recibiría el estado de la alarma. Una vez definido lo anterior, se diseñó el dashboard para la visualización de los datos en tiempo real.
 
-_¿Cómo se envían y se muestran los datos en una página web?_
+![image](https://github.com/user-attachments/assets/6f82b32e-0823-4db6-94e2-140788a3a46b)
 
-En primer lugar, se utiliza la librería _WiFi.h_ en el código de la ESP32 para activar la conexión inalámbrica del dispositivo, seguido de conectar el dispositivo a una red WiFi deseada para así poder enviar la información a una base de datos en la nube creada en la plataforma _Supabase_, de esta forma, los datos enviados por la ESP32 se van almacenando en una única tabla para su posterior visualización en el tablero de control. Una vez realizada la conexión y configuración de almacenamiento de información en una nube, se planteó utilizar el estilo de arquitectura REST basado en peticiones HTTP debido a la familiaridad de los integrantes del grupo con este estilo de desarrollo, además de presentar experiencia con la conexión de bases de datos en Supabase, de esta manera, el siguiente paso fue utilizar el framework de _Spring Boot_ en Java para implementar la arquitectura REST. La estructura de este componente quedó conformada por un único _Endpoint<sup>1</sup>_ encargado de obtener toda la información de la base de datos. Después de haber finalizado y comprobado el funcionamiento de la obtención de datos mediante el "endpoint", hacía falta tener una interfaz para visualizar los datos de forma cómoda, por lo que se decidió utilizar JavaScript junto a la biblioteca React para diseñar la interfaz y obtener los datos a través del endpoint creado anteriormente.
 
-##### **Endpoint<sup>1</sup>**: Se define como "_[...] una ubicación digital donde una interfaz de programación de aplicaciones (API) recibe llamadas de API, también conocidas como solicitudes de API, para recursos en su servidor. Los endpoints de API son componentes de éstas y suelen adoptar la forma de URL, o localizadores uniformes de recursos._ [2]
+#### Fig 1. Dashboard creado en Ubidots
 
-![image](https://github.com/user-attachments/assets/bf191c19-1cc9-4ce9-b10a-445b90434234)
- 
-#### Fig. 1. Página web del tablero de control
+Cabe recalcar que en la imagen el nivel del río se representa de fomra numérica, siendo el 2 el estado alto del río, 1 el nivel normal y 0 el nivel bajo, esto se debe a que por problemas de configuración la plataforma Ubidots no recibía correctamente los datos de tipo String, pues no los mostraba aunque se comprobara que se estaban enviando efectivamente, debido a la limitación del tiempo de uso de la Raspberry Pi no se logró corregir este dato, por lo que se optó por asignar colores a los números (rojo para nivel alto, amarillo para nivel normal y verde para nivel bajo) para dar más apoyo visual sobre el estado del río.
+
 
 ### Arquitectura propuesta: 
 
-![Diagrama sin título drawio (1)](https://github.com/user-attachments/assets/fe94365d-f8f9-4b6e-974c-1249c944b324)
-
+![Diagrama sin título drawio](https://github.com/user-attachments/assets/96a13b79-df49-4209-ae8b-ba8260754e9b)
 
 #### Fig. 2. Diagrama de bloques del sistema detector de nivel del río
 
@@ -75,37 +74,40 @@ En primer lugar, se utiliza la librería _WiFi.h_ en el código de la ESP32 para
 
 La selección de componenentes y la estructuración del sistema fueron realizados bajo los siguientes parámetros:
 
-* **Disponibilidad de conexión inalámbrica**: La elección del sistema embebido ESP32 fue influenciada por su funcionalidad WiFi, pues el sistema requería la transmisión de información a una base de datos en la nube, por lo que fue vital contar con dicha funcionalidad. 
+* **Disponibilidad de conexión inalámbrica**: La elección del dispositivo Raspberry Pi 5 fue influenciada por su capacidad para poder ejecutar el broker MQTT Mosquitto, permitiendo así la comunicación con el protocolo MQTT dentro del ecosistema IoT, además de poder conectarse con la plataforma IoT Ubidots.
 
-* **Interfaz de usuario accesible**: El diseño del tablero de control fue realizado teniendo en cuenta todos los patrones posibles (colores que resalten información, datos presentados en formato de tabla...etc.) para que cualquier persona pueda entender los datos visualizados.   
+* **Interfaz de usuario accesible**: El diseño del dashboard fue realizado teniendo en cuenta todos los patrones posibles (colores que resalten información, datos presentados en formato de tabla...etc.) para que cualquier persona pueda entender los datos visualizados.   
 
-* **Implementación sencilla**: Para el montaje del sistema se ha tenido en cuenta la facilidad al momento de integrar todos los componentes físicos del sistema, a esto se debe la elección dada de sensores, pues ninguno presenta mayor complicación en sus conexiones.
+* **Implementación sencilla**: Para el montaje del sistema se ha tenido en cuenta la facilidad al momento de integrar todos los componentes físicos del sistema, a esto se debe la elección dada de sensores, pues ninguno presenta mayor complicación en sus conexiones. Adicionalmente con la Raspberry Pi, es importante tener en cuenta que tanto la ESP32 como la Raspberry deben estar conectadas a la misma red, permitiendo la comunicación inalámbrica de forma que no se debe incluir una conexión física entre la ESP32 y el Gateway IoT.
 
-![UML drawio](https://github.com/user-attachments/assets/9d253f9c-4d5c-4147-bf45-e5f64c83631e)
 
+![dos drawio](https://github.com/user-attachments/assets/77cb71b5-6a14-469d-85d2-824319ad1d26)
 
 #### _Fig. 3. Diagrama UML del sistema_ 
 
-![image](https://github.com/user-attachments/assets/60c38498-428c-40d7-8988-0754a68d05f8)
+![fLJDRXCz5DtxAUxNLKPAzQb8R6OKQAY8L9Gsq4HYxN5k1XUF7VadGDw95G-0H5-CE-Cu4xS2XCWc7jzpZyyvrpENpdFhGwjOls2ilDPIIAxadbjOegLbnSehepUo2PRsjbAZWv53xOn5DuOwxFTeYuhrC1IUG1pUo_EPhDYd3r8XZ7vyxvz16n0HipOl2v0TqSFNWW6KhzqM](https://github.com/user-attachments/assets/f0cd9f92-9e6c-4c60-90c0-d9a8882b5110)
 
 #### _Fig. 4. Diagrama UML del código aplicado en la ESP32_
 
-Cabe recalcar que para el funcionamiento del sistema se ha dividido la ejecución del código en dos hilos: leer los sensores y enviar los datos, en los que se captura la información proporcionada por los sensores y se activa la conexión WiFi para enviar la información a la base de datos respectivamente.
+![dLJDJWD73BxlKrYS4YbA29Kg18g0Kb11XAIGdYFlh1C6PcTMyvC2RzCZXvxw09MQ5wjtPwTB6mfLBzcCvxFz-RCzfywZzQ5KMVCdouwkj1GIbNn52q99qfuSJ7zSBBAUCW8LlC1FkIoCT_rZXfyRlPBhO6iqAfMZU79Pp-Xb0ruAepK9Fu2_B2KvXsiQP6m9CL27wcm9bvBm](https://github.com/user-attachments/assets/9f7c4199-889a-461b-8ff9-45137855c9d9)
 
-
-
+#### _Fig. 5. Diagrama UML del código aplicado en la Raspberry Pi 5_
 
 ### Esquemático del hardware diseñado
 
-Teniendo en cuenta que el presente _Challenge_ toma como base lo desarrollado anteriormente, es decir, que también presenta como objetivo realizar la medición del nivel de altura de un río, se ha decidido tomar la misma estructura usada en el primer _Challenge_, pero con la adición de los sensores de agua y cambiando el Arduino UNO por la ESP32.
+Teniendo en cuenta que el presente _Challenge_ no requiere cambios físicos en el sistema, se ha utilizado la misma estructura con los mismos sensores y dispositivos para la recolección de datos, con la adición de la Raspberry Pi 5, sin embargo, este no presenta ninguna conexión física con el resto del sistema, sino que utiliza la comunicación inalámbrica.
 
 ### Estándares de ingeniería en el desarrollo 
 
 1. **IEEE 802.11 (WiFi Standard):** Fue utilizado en el desarrollo del sistema para realizar la conexión inalámbrica mediante la librería _WiFi.h_. La ESP32 realiza la conexión con la banda de frecuencia de 2.4 GHz debido a su mayor alcance y eficiencia energética para el sistema embebido.
 
-2. **HTTP/1.1 (RFC 2616):** Es el protocolo de comunicación que define la comunicación entre cliente y servidor mediante solicitudes y respuestas HTTP. Es utilizado en el sistema para enviar los datos desde la ESP32 a la base de datos mediante una petición **POST**.
+2. **HTTP/1.1 (RFC 2616):** Es el protocolo de comunicación que define la comunicación entre cliente y servidor mediante solicitudes y respuestas HTTP. Es utilizado en el sistema para enviar los datos desde la ESP32 a la base de datos mediante una petición **POST**. Utilizado para 
 
 3. **CORS (Cross-Origin Resource Sharing):** Se define como "[...] _un mecanismo de seguridad implementado por los navegadores web para permitir que los recursos de una página web sean solicitados desde otro dominio que no sea el dominio desde el cual se originó la propia página._"[3]. Es utilizado en el componente Backend para que el Frontend pueda acceder a los datos obtenidos por el Endpoint definido.
+
+4. **MQTT (ISO/IEC 20922:2016):** Es el protocolo de mensajería que define el modelo de suscripción y publicación basado en tópicos.
+
+5. **ECMA-404 (JSON):** Es un estándar para el intercambio de mensajes, es usado para estructurar mensajes, se usa en el código python de la Raspberry para enviar los datos como un objeto JSON.
 
 ## Configuración Experimental
 
